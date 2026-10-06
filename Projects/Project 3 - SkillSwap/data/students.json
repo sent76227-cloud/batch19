@@ -1,0 +1,105 @@
+[
+    {
+        "id": "101",
+        "name": "rahul",
+        "email": "rahul@gmail.com",
+        "course": "b.tech",
+        "teaching_skills": [
+            {
+                "name": "python",
+                "level": "Advanced"
+            },
+            {
+                "name": "Python",
+                "level": "Intermediate"
+            },
+            {
+                "name": "Python",
+                "level": "Intermediate"
+            }
+        ],
+        "learning_skills": [
+            "html"
+        ],
+        "verified_skills": [
+            "Python"
+        ],
+        "matches": [],
+        "requests": [],
+        "history": []
+    },
+    {
+        "id": "102",
+        "name": "Navin",
+        "email": "navin@gmail.com",
+        "course": "bcom",
+        "teaching_skills": [
+            {
+                "name": "html",
+                "level": "Advanced"
+            },
+            {
+                "name": "java",
+                "level": "Intermediate"
+            },
+            {
+                "name": "Python",
+                "level": "Intermediate"
+            }
+        ],
+        "learning_skills": [
+            "python",
+            "java"
+        ],
+        "verified_skills": [],
+        "matches": [],
+        "requests": [
+            {
+                "from_id": "101",
+                "from_name": "rahul",
+                "status": "Pending"
+            },
+            {
+                "from_id": "101",
+                "from_name": "rahul",
+                "status": "Pending"
+            }
+        ],
+        "history": []
+    },
+    {
+        "id": "103",
+        "name": "vinayak patel",
+        "email": "vinayak@gmail.com",
+        "course": "btech",
+        "teaching_skills": [
+            {
+                "name": "html",
+                "level": "Intermediate"
+            }
+        ],
+        "learning_skills": [],
+        "verified_skills": [],
+        "matches": [],
+        "requests": [
+            {
+                "from_id": "101",
+                "from_name": "rahul",
+                "status": "Pending"
+            }
+        ],
+        "history": []
+    },
+    {
+        "id": "105",
+        "name": "kapil",
+        "email": "kapil@gmail.com",
+        "course": "bcom",
+        "teaching_skills": [],
+        "learning_skills": [],
+        "verified_skills": [],
+        "matches": [],
+        "requests": [],
+        "history": []
+    }
+]

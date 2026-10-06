@@ -5,10 +5,9 @@ s2 =  input("Enter sting2: ")
 
 sort = ""
 mix = s1[0]
+print(mix)
 for i in s1:
-    if  i < mix :
+    if  i > mix :
         mix = i
         sort = sort+i
-    else:
-        sort = i+sort
 print(sort)

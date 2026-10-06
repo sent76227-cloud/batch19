@@ -1,0 +1,2 @@
+Python programming provides powerful features.
+Programming helps developers build applications

@@ -14,4 +14,4 @@ if new == s1 :
 else:
     print("Not Anagram ")
              
-            
+             

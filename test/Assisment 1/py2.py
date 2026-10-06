@@ -27,45 +27,42 @@ Unbalanced Number '''
 
     
 n = input("Enter number: ")
-
-
-rev = ""
-for x in range(0,len(n)):
-    rev =  n[x] +rev
-
-
-a = int(rev)
-x = 0
-
-print(a)
-sum = 0
-max = 0
-for i in range(0,len(str(a))):
-      dig = a%10
-      
-         
-      a = a//10
-      for x in range(1,len(str(a))):
-          dig2 = a%10
-          print("dig -",dig2)
-      diff = abs(dig2 - dig)
-      sum  = sum + diff
-      if max < diff:
-         max  = diff
-     
-    
-      print(diff,end=" ")
+for i in n:
+    rev = n[::-1]
+print(rev)
+num = int(rev)
+dig = 0
+l = []
+for i in range(0,len(rev)-1):
+    dig1 = num%10
+    for i in range(i,len(rev)):
+        num = num//10
+        dig2 = dig*10+ num%10
+        break
+    result = abs(dig2 - dig1)
+    l.append(result)
+print("Step difference: ",end= "")
+for i in l:
+    print(i ,end = " ")
 print()
-if x == 1:
-  print("Balanced number")
+sum = 0
+for i in l:
+    sum = sum +i
+print("Sum: ",sum)
+lar = l[0]
+for i in l:
+    if i > lar:
+        lar = i
+print("Largest : ",lar)
+count = 0
+for i in l:
+    if sum//i == 0:
+        count+=1
+if count == len(l):
+    print("Balance  number: ")
 else:
-   print("Unbalanced Numb")
-print("Sum",sum)
-print("Max",max)
-
-
-   
-
+    print("Unbalance number: ")
+        
 
 
 

@@ -8,7 +8,6 @@ new = ""
 
 for i in range(len(s)):
     j = 0
-
     while j < len(sub):
         if i + j < len(s) and s[i + j] == sub[j]:
             new = new + sub[j]

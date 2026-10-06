@@ -1,0 +1,5 @@
+101 Rahul present
+102 priya absent
+103 Amit present
+104 Neha present
+105 Rohit absent
