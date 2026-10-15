@@ -1,0 +1,139 @@
+
+QNO  3: ALTER students Table
+Task:
+
+Add a column dob DATE
+
+Rename column phone to mobile_number
+
+Modify column age to SMALLINT
+
+Drop column email
+
+
+
+
+
+--------------------------------------------------------------------------------------
+
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| batch19            |
+| company_db         |
+| information_schema |
+| mysql              |
+| office             |
+| performance_schema |
+| school_db          |
+| shop_db            |
++--------------------+
+8 rows in set (0.04 sec)
+
+mysql> use school_db;
+Database changed
+mysql> show tables'
+    '> ^C
+mysql> show tables;
++---------------------+
+| Tables_in_school_db |
++---------------------+
+| books               |
+| student             |
+| student_table       |
++---------------------+
+3 rows in set (0.02 sec)
+
+mysql> select*from books;
++---------+-------------------+--------------------+-----------+------------------+--------+--------------------+
+| book_id | title             | author             | genre     | publication_year | price  | publisher          |
++---------+-------------------+--------------------+-----------+------------------+--------+--------------------+
+|       1 | The Alchemist     | Paulo Coelho       | Fiction   |             1988 | 399.50 | HarperCollins      |
+|       2 | Wings of Fire     | A.P.J. Abdul Kalam | Biography |             1999 | 250.00 | Universities Press |
+|       3 | Rich Dad Poor Dad | Robert Kiyosaki    | Finance   |             1997 | 499.99 | Plata Publishing   |
+|       4 | Atomic Habits     | James Clear        | Self-help |             2018 | 350.75 | Penguin Books      |
++---------+-------------------+--------------------+-----------+------------------+--------+--------------------+
+4 rows in set (0.04 sec)
+
+mysql> alter table student_table add column dob date;
+Query OK, 0 rows affected (0.24 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student_table;
++---------+--------------+------+-----+---------+----------------+
+| Field   | Type         | Null | Key | Default | Extra          |
++---------+--------------+------+-----+---------+----------------+
+| id      | int          | NO   | PRI | NULL    | auto_increment |
+| name    | varchar(100) | YES  |     | NULL    |                |
+| age     | int          | YES  |     | NULL    |                |
+| gender  | varchar(10)  | YES  |     | NULL    |                |
+| address | varchar(150) | YES  |     | NULL    |                |
+| phone   | varchar(15)  | YES  |     | NULL    |                |
+| email   | varchar(100) | YES  |     | NULL    |                |
+| dob     | date         | YES  |     | NULL    |                |
++---------+--------------+------+-----+---------+----------------+
+8 rows in set (0.01 sec)
+
+mysql> alter table student_table change column phone mobile_number int;
+ERROR 1264 (22003): Out of range value for column 'mobile_number' at row 1
+mysql> alter table student_table change phone mobile_number int;
+ERROR 1264 (22003): Out of range value for column 'mobile_number' at row 1
+mysql> alter table student_table rename column phone to mobile_number;
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student_table;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| id            | int          | NO   | PRI | NULL    | auto_increment |
+| name          | varchar(100) | YES  |     | NULL    |                |
+| age           | int          | YES  |     | NULL    |                |
+| gender        | varchar(10)  | YES  |     | NULL    |                |
+| address       | varchar(150) | YES  |     | NULL    |                |
+| mobile_number | varchar(15)  | YES  |     | NULL    |                |
+| email         | varchar(100) | YES  |     | NULL    |                |
+| dob           | date         | YES  |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> alter table student_table modify age smallint;
+Query OK, 5 rows affected (0.22 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> desc student_table;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| id            | int          | NO   | PRI | NULL    | auto_increment |
+| name          | varchar(100) | YES  |     | NULL    |                |
+| age           | smallint     | YES  |     | NULL    |                |
+| gender        | varchar(10)  | YES  |     | NULL    |                |
+| address       | varchar(150) | YES  |     | NULL    |                |
+| mobile_number | varchar(15)  | YES  |     | NULL    |                |
+| email         | varchar(100) | YES  |     | NULL    |                |
+| dob           | date         | YES  |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> drop email from student_table;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'email from student_table' at line 1
+mysql> alter table student_table drop column age ;
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student_table;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| id            | int          | NO   | PRI | NULL    | auto_increment |
+| name          | varchar(100) | YES  |     | NULL    |                |
+| gender        | varchar(10)  | YES  |     | NULL    |                |
+| address       | varchar(150) | YES  |     | NULL    |                |
+| mobile_number | varchar(15)  | YES  |     | NULL    |                |
+| email         | varchar(100) | YES  |     | NULL    |                |
+| dob           | date         | YES  |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+7 rows in set (0.00 sec)

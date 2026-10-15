@@ -1,0 +1,63 @@
+QNO  5: TRUNCATE Table
+Task:
+
+Truncate all data from students table
+------------------------------------------------------------------------------------------------
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| batch19            |
+| company_db         |
+| information_schema |
+| mysql              |
+| office             |
+| performance_schema |
+| school_db          |
+| shop_db            |
++--------------------+
+8 rows in set (0.06 sec)
+
+mysql> use school_db;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_school_db |
++---------------------+
+| books               |
+| student             |
+| student_table       |
++---------------------+
+3 rows in set (0.00 sec)
+
+mysql> desc student;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| student_id   | int         | NO   | PRI | NULL    | auto_increment |
+| student_name | varchar(50) | YES  |     | NULL    |                |
+| age          | int         | YES  |     | NULL    |                |
+| course       | varchar(50) | YES  |     | NULL    |                |
+| city         | varchar(50) | YES  |     | NULL    |                |
+| marks        | int         | YES  |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> truncate table student;
+Query OK, 0 rows affected (0.14 sec)
+
+mysql> desc student;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| student_id   | int         | NO   | PRI | NULL    | auto_increment |
+| student_name | varchar(50) | YES  |     | NULL    |                |
+| age          | int         | YES  |     | NULL    |                |
+| course       | varchar(50) | YES  |     | NULL    |                |
+| city         | varchar(50) | YES  |     | NULL    |                |
+| marks        | int         | YES  |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from student;
+Empty set (0.06 sec)

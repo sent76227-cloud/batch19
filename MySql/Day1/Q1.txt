@@ -1,0 +1,75 @@
+
+
+
+
+
+QNO  1: Create and Populate students Table
+Columns:
+
+id INT
+
+name VARCHAR(100)
+
+age INT
+
+gender VARCHAR(10)
+
+address VARCHAR(150)
+
+phone VARCHAR(15)
+
+email VARCHAR(100)
+
+Task:
+
+Insert 5 different student records with dummy data.
+--------------------------------------------------------------------------------------------------
+
+mysql> create database populate;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> use populate;
+Database changed
+mysql> create table students(id int primary key auto_increment,name varchar(100),age int, gender varchar(10),address varchar(150),phone varchar(15),email varchar(100));
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> desc students;
++---------+--------------+------+-----+---------+----------------+
+| Field   | Type         | Null | Key | Default | Extra          |
++---------+--------------+------+-----+---------+----------------+
+| id      | int          | NO   | PRI | NULL    | auto_increment |
+| name    | varchar(100) | YES  |     | NULL    |                |
+| age     | int          | YES  |     | NULL    |                |
+| gender  | varchar(10)  | YES  |     | NULL    |                |
+| address | varchar(150) | YES  |     | NULL    |                |
+| phone   | varchar(15)  | YES  |     | NULL    |                |
+| email   | varchar(100) | YES  |     | NULL    |                |
++---------+--------------+------+-----+---------+----------------+
+7 rows in set (0.04 sec)
+
+mysql> insert into students(name,age,gender,address,phone,email) values('Aarav',20,'Male','Vijay nagar, Indore, MP',9000000001,'aarav.sharma@example.com');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from students;
++----+-------+------+--------+-------------------------+------------+--------------------------+
+| id | name  | age  | gender | address                 | phone      | email                    |
++----+-------+------+--------+-------------------------+------------+--------------------------+
+|  1 | Aarav |   20 | Male   | Vijay nagar, Indore, MP | 9000000001 | aarav.sharma@example.com |
++----+-------+------+--------+-------------------------+------------+--------------------------+
+1 row in set (0.00 sec)
+
+mysql> insert into students(name,age,gender,address,phone,email) values('Priya Verma',21,'Female','Palasia,Indore,MP',9000000002,'priya.sharma@example.com'),('Rahul Patel',19,'Male','Rajendra Nagar,Indore,MP',9000000003,'rahul.patel@example.com'),('Ananya Singh',20,'Female','Sudama Nagar,Indore,MP',900000004,'ananya.singh@example.com'),('Karan Gupta',22,'Male','Bhawarkua,Indore,MP',9000000005,'karan.gupta@example.com');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from students;
++----+--------------+------+--------+--------------------------+------------+--------------------------+
+| id | name         | age  | gender | address                  | phone      | email                    |
++----+--------------+------+--------+--------------------------+------------+--------------------------+
+|  1 | Aarav        |   20 | Male   | Vijay nagar, Indore, MP  | 9000000001 | aarav.sharma@example.com |
+|  2 | Priya Verma  |   21 | Female | Palasia,Indore,MP        | 9000000002 | priya.sharma@example.com |
+|  3 | Rahul Patel  |   19 | Male   | Rajendra Nagar,Indore,MP | 9000000003 | rahul.patel@example.com  |
+|  4 | Ananya Singh |   20 | Female | Sudama Nagar,Indore,MP   | 900000004  | ananya.singh@example.com |
+|  5 | Karan Gupta  |   22 | Male   | Bhawarkua,Indore,MP      | 9000000005 | karan.gupta@example.com  |
++----+--------------+------+--------+--------------------------+------------+--------------------------+
+5 rows in set (0.01 sec)

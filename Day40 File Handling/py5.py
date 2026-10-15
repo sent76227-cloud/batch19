@@ -33,10 +33,11 @@ with open('paragraph.txt' , 'r') as f:
         words = i.split()
         for j in words:
             for z in j:
-                if z in "aeiou":
-                    vovel = vovel + 1
-                else:
-                    consonalt = consonalt + 1
+                if z.isalpha():
+                    if z in "aeiou":
+                        vovel = vovel + 1
+                    else:
+                        consonalt = consonalt + 1
 
             
 print("Total Vovel: ",vovel)

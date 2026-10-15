@@ -29,10 +29,11 @@ with open("article01.txt", 'r') as f:
         words = i.split()
         
         for word  in words:
-            
-            if  len(word) > longest_len :
-                longest_len = len(word)
-                longgest_word = word
+
+           if z.isalpha():
+               if  len(word) > longest_len :
+                  longest_len = len(word)
+                  longgest_word = word
 
                 
 print("Length",longest_len)

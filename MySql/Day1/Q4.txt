@@ -1,0 +1,36 @@
+'''
+QNO  4: RENAME Table
+Task:
+
+Rename books table to library_books
+
+'''
+-------------------------------------------------------------------------------------------------
+
+mysql> rename table books to library_books;
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_school_db |
++---------------------+
+| library_books       |
+| student             |
+| student_table       |
++---------------------+
+3 rows in set (0.00 sec)
+
+mysql> alter table library_books rename to books;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_school_db |
++---------------------+
+| books               |
+| student             |
+| student_table       |
++---------------------+
+3 rows in set (0.00 sec)
+
+mysql>

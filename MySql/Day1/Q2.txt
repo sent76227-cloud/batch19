@@ -1,0 +1,64 @@
+
+QNO  2: Create and Populate books Table
+Columns:
+
+book_id INT
+
+title VARCHAR(150)
+
+author VARCHAR(100)
+
+genre VARCHAR(50)
+
+publication_year INT
+
+price DECIMAL(6,2)
+
+publisher VARCHAR(100)
+
+Task:
+
+Insert 4 book records.
+---------------------------------------------------------------------------------------------------
+mysql> create database books;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use books;
+Database changed
+mysql> create table books(book_id int primary key auto_increment,title varchar(150),author varchar(100),genre varchar(50),publication_year int,price decimal(6,2),publisher varchar(100));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc books;
++------------------+--------------+------+-----+---------+----------------+
+| Field            | Type         | Null | Key | Default | Extra          |
++------------------+--------------+------+-----+---------+----------------+
+| book_id          | int          | NO   | PRI | NULL    | auto_increment |
+| title            | varchar(150) | YES  |     | NULL    |                |
+| author           | varchar(100) | YES  |     | NULL    |                |
+| genre            | varchar(50)  | YES  |     | NULL    |                |
+| publication_year | int          | YES  |     | NULL    |                |
+| price            | decimal(6,2) | YES  |     | NULL    |                |
+| publisher        | varchar(100) | YES  |     | NULL    |                |
++------------------+--------------+------+-----+---------+----------------+
+7 rows in set (0.00 sec)
+
+mysql> insert into books(title,author,genre,publication_year,price,publisher) values('The Alchemist','Paulo Coelho','Fiction',1988,299.50,'HarperCollins');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books(title,author,genre,publication_year,price,publisher) values('Wings of Fire','A.P.J. Abdul Kalam','Autobiography',1999,350,'Universities');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books(title,author,genre,publication_year,price,publisher) values('Atomic Habits','James Clear','Self-Help',2018,450,'Avery'),('The Guide','R.K.Narayan','Novel',1958,250.75,'Indian Thought Publications');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from books;
++---------+---------------+--------------------+---------------+------------------+--------+-----------------------------+
+| book_id | title         | author             | genre         | publication_year | price  | publisher                   |
++---------+---------------+--------------------+---------------+------------------+--------+-----------------------------+
+|       1 | The Alchemist | Paulo Coelho       | Fiction       |             1988 | 299.50 | HarperCollins               |
+|       2 | Wings of Fire | A.P.J. Abdul Kalam | Autobiography |             1999 | 350.00 | Universities                |
+|       3 | Atomic Habits | James Clear        | Self-Help     |             2018 | 450.00 | Avery                       |
+|       4 | The Guide     | R.K.Narayan        | Novel         |             1958 | 250.75 | Indian Thought Publications |
++---------+---------------+--------------------+---------------+------------------+--------+-----------------------------+
+4 rows in set (0.00 sec)
