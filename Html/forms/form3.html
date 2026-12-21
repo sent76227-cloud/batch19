@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+  </head>
+  <body>
+    <form action="" style="background-color: rgb(99, 194, 238)">
+      <table cellpadding="14" cellspacing="5" style="color: azure">
+        <tr>
+          <td width="200">
+            <label for="name" width="80px" height="25px">First Name</label>
+          </td>
+          <td>
+            <input type="text" pattern="[a-zA-z]{1,50}" size="30" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="name" width="80px" height="25px">Middlename</label>
+          </td>
+          <td>
+            <input type="text" pattern="[a-zA-z]{1,50}" size="30" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="name" width="80px" height="25px">Lastname</label>
+          </td>
+          <td>
+            <input type="text" pattern="[a-zA-z]{1,50}" size="30" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="Course">Course</label></td>
+          <td>
+            <select name="course" id="" value="Course">
+              <option value="python">python</option>
+              <option value="java">java</option>
+              <option value="c++">c++</option>
+              <option value="c">c</option>
+              <option value="Rust">Rust</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label>Gender</label></td>
+          <td>
+            <input type="radio" name="Gender" />Male
+            <br />
+            <input type="radio" name="Gender" />Female
+            <br />
+            <input type="radio" name="Gender" />other
+            <br />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="phone">phone</label></td>
+          <td>
+            <input type="tel" name="" placeholder="+91" size="3" readonly />
+            <input type="tel" pattern="[0-9]{10}" size="12" />
+          </td>
+        </tr>
+        <tr>
+          <td><label for="">Address</label></td>
+          <td>
+            <textarea name="" id="" rows="5" cols="85">addres</textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="">Email</label></td>
+          <td><input type="email" /></td>
+        </tr>
+
+        <tr>
+          <td><label for="">password</label></td>
+          <td><input type="password" /></td>
+        </tr>
+
+        <tr>
+          <td><label for="">Re-type password</label></td>
+          <td><input type="password" /></td>
+        </tr>
+
+        <tr>
+          <td>
+            <input type="submit" />
+          </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

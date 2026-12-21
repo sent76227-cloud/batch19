@@ -1,0 +1,508 @@
+EMPLOYEE PAYROLL AND JOB MANAGEMENT SYSTEM
+
+A company wants to maintain employee information in MySQL. You have been asked to design an employee table that strictly enforces the company's data rules using NOT NULL, UNIQUE and CHECK constraints.
+
+1. CREATE THE EMPLOYEE TABLE
+
+Create a table named employee with the following columns.
+
+emp_id
+INT
+Employee ID, Primary Key, Auto Increment
+
+emp_name
+VARCHAR(50)
+Mandatory
+
+email
+VARCHAR(100)
+Mandatory and must be unique
+
+phone
+VARCHAR(15)
+Mandatory and must be unique
+
+department
+VARCHAR(30)
+Mandatory
+
+designation
+VARCHAR(30)
+Mandatory
+
+age
+INT
+Mandatory, employee must be between 21 and 60
+
+salary
+DECIMAL(10,2)
+Mandatory, salary must be greater than 15000
+
+experience
+INT
+Mandatory, experience must be between 0 and 35 years
+
+joining_year
+INT
+Mandatory
+
+status
+VARCHAR(20)
+Mandatory, only Active, Inactive or On Leave
+
+bonus
+DECIMAL(10,2)
+Mandatory, cannot be negative
+
+
+2. APPLY THE CONSTRAINTS
+
+NOT NULL CONSTRAINTS
+
+The following columns cannot contain NULL.
+
+emp_name
+email
+phone
+department
+designation
+age
+salary
+experience
+joining_year
+status
+bonus
+
+
+UNIQUE CONSTRAINTS
+
+The following values must be unique across employees.
+
+email
+phone
+
+Two employees cannot have the same email or phone number.
+
+
+CHECK CONSTRAINTS ON INDIVIDUAL COLUMNS
+
+1. Age must be between 21 and 60.
+
+2. Salary must be greater than 15000.
+
+3. Experience must be between 0 and 35 years.
+
+4. Bonus must be greater than or equal to 0.
+
+5. Status can only be Active, Inactive or On Leave.
+
+
+3. COMBINATION CHECK CONSTRAINTS
+
+Rule 1: Experience and Age
+
+An employee cannot have more experience than realistically possible based on age.
+
+Create a CHECK constraint such that:
+
+experience must be less than or equal to age minus 21.
+
+Example:
+
+Age 25 and Experience 4 is valid.
+
+Age 25 and Experience 10 is invalid.
+
+
+Rule 2: Salary and Experience
+
+Employees with more experience must have an appropriate minimum salary.
+
+If experience is greater than or equal to 10, salary must be greater than or equal to 50000.
+
+Example:
+
+Experience 12 and Salary 60000 is valid.
+
+Experience 12 and Salary 35000 is invalid.
+
+
+Rule 3: Department and Designation
+
+The company allows only certain designation combinations.
+
+IT
+Developer
+Tester
+Team Lead
+
+HR
+HR Executive
+HR Manager
+
+Finance
+Accountant
+Finance Manager
+
+Sales
+Sales Executive
+Sales Manager
+
+Examples:
+
+IT and Developer is valid.
+
+IT and HR Manager is invalid.
+
+HR and Developer is invalid.
+
+Finance and Accountant is valid.
+
+Implement this using a CHECK constraint involving both department and designation.
+
+
+Rule 4: Status and Bonus
+
+Business rules:
+
+Active employees can receive bonus.
+
+Inactive employees must have bonus equal to 0.
+
+On Leave employees can have a bonus, but it cannot exceed 20 percent of salary.
+
+Examples:
+
+Active with salary 50000 and bonus 10000 is valid.
+
+Inactive with salary 50000 and bonus 5000 is invalid.
+
+Inactive with salary 50000 and bonus 0 is valid.
+
+On Leave with salary 50000 and bonus 10000 is valid.
+
+On Leave with salary 50000 and bonus 15000 is invalid.
+
+
+Rule 5: Joining Year and Experience
+
+Assume the current year is 2026.
+
+The employee's experience cannot be greater than the number of years since joining.
+
+Example:
+
+Joining year 2020 and Experience 6 is valid.
+
+Joining year 2020 and Experience 10 is invalid.
+
+Joining year cannot be greater than 2026.
+
+
+4. INSERT VALID RECORDS
+
+Insert at least 10 valid employees satisfying all constraints simultaneously.
+
+Your records should cover:
+
+Multiple departments
+Multiple designations
+Different experience levels
+Different salary ranges
+All three statuses
+Different bonus values
+
+
+5. CONSTRAINT TESTING
+
+After inserting valid records, deliberately execute at least 12 invalid INSERT statements.
+
+NOT NULL TESTING
+
+Try inserting NULL into emp_name.
+
+Try inserting NULL into email.
+
+Try inserting NULL into salary.
+
+
+UNIQUE TESTING
+
+Try inserting a duplicate email.
+
+Try inserting a duplicate phone number.
+
+
+INDIVIDUAL CHECK TESTING
+
+Try age equal to 18.
+
+Try salary equal to 10000.
+
+Try experience equal to -2.
+
+Try bonus equal to -500.
+
+Try status equal to Retired.
+
+
+COMBINATION CHECK TESTING
+
+Test age 25 and experience 10.
+
+Test experience 12 and salary 35000.
+
+Test department IT and designation HR Manager.
+
+Test status Inactive and bonus 5000.
+
+Test status On Leave, salary 50000 and bonus 15000.
+
+Test joining year 2020 and experience 10.
+
+Test joining year 2027.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show tables;
+ERROR 1046 (3D000): No database selected
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+9 rows in set (0.13 sec)
+
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| account              |
+| emp01                |
+| emp02                |
+| emp03                |
+| emp04                |
+| emp05                |
+| emp06                |
+| emp07                |
+| emp11                |
+| employee             |
+| orders               |
+| products             |
+| staff_update         |
++----------------------+
+13 rows in set (0.02 sec)
+
+mysql> create table student(studentid int primary key ,name varchar(50) not null,age int ,marks decimal(5,2),check((age between 18 and 25) and (marks between 0 and 100));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table student(studentid int primary key ,name varchar(50) not null,age int ,marks decimal(5,2),check((age between 18 and 25) and (marks between 0 and 100)));
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> desc student;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| studentid | int          | NO   | PRI | NULL    |       |
+| name      | varchar(50)  | NO   |     | NULL    |       |
+| age       | int          | YES  |     | NULL    |       |
+| marks     | decimal(5,2) | YES  |     | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> INSERT INTO student (studentid, name, age, marks)
+    -> VALUES (101, 'Alice', 20, 85.jdk;la5);jjkj
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'jdk' at line 2
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'la5)' at line 1
+    -> ^C
+mysql> ^C
+mysql> INSERT INTO student VALUES (101, 'Alice', 20, 85.5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO student VALUES (102, 'Bob', 17, 90.0);
+ERROR 3819 (HY000): Check constraint 'student_chk_1' is violated.
+mysql> INSERT INTO student VALUES (103, 'Charlie', 22, 105.0);
+ERROR 3819 (HY000): Check constraint 'student_chk_1' is violated.
+mysql> INSERT INTO student VALUES (104, 'David', 24, 75.0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE Patients (PatientID INT PRIMARY KEY, PatientName VARCHAR(50) NOT NULL, Age INT CHECK (Age BETWEEN 1 AND 100), AdmissionStatus VARCHAR(15) DEFAULT 'Admitted' CHECK (AdmissionStatus IN ('Admitted', 'Discharged')), TreatmentCost DECIMAL(10,2) CHECK (TreatmentCost >= 1000));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Patients VALUES (201, 'Michael', 25, 'Admitted', 5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (204, 'Sarah', 30, 'Discharged', 700);
+ERROR 3819 (HY000): Check constraint 'patients_chk_3' is violated.
+mysql> CREATE TABLE GymMembers (MemberID INT PRIMARY KEY, MemberName VARCHAR(50) NOT NULL, MembershipType VARCHAR(15) DEFAULT 'Basic' CHECK (MembershipType IN ('Basic', 'Premium', 'VIP')), MonthlyFee DECIMAL(6,2) CHECK
+    -> ^C
+mysql> CREATE TABLE GymMembers (MemberID INT PRIMARY KEY, MemberName VARCHAR(50) NOT NULL, MembershipType VARCHAR(15) DEFAULT 'Basic' CHECK (MembershipType IN ('Basic', 'Premium', 'VIP')), MonthlyFee DECIMAL(6,2) CHECK (MonthlyFee >= 500));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO GymMembers VALUES (501, 'John', 'Premium', 1200);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO GymMembers VALUES (502, 'Emma', 'Gold', 800);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_1' is violated.
+mysql> INSERT INTO GymMembers VALUES (503, 'Daniel', DEFAULT, 700);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO GymMembers VALUES (504, 'Sophia', 'VIP', 300);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_2' is violated.
+mysql> show tables'
+    '> ^C
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| account              |
+| emp01                |
+| emp02                |
+| emp03                |
+| emp04                |
+| emp05                |
+| emp06                |
+| emp07                |
+| emp11                |
+| employee             |
+| gymmembers           |
+| orders               |
+| patients             |
+| products             |
+| staff_update         |
+| student              |
++----------------------+
+16 rows in set (0.01 sec)
+
+mysql> CREATE TABLE emp12 (emp_id INT PRIMARY KEY AUTO_INCREMENT, emp_name VARCHAR(50) NOT NULL, email VARCHAR(100) NOT NULL UNIQUE, phone VARCHAR(15) NOT NULL UNIQUE, department VARCHAR(30) NOT NULL, designation VARCHAR(30) NOT NULL, age INT NOT NULL CHECK (age BETWEEN 21 AND 60), salary DECIMAL(10,2) NOT NULL CHECK (salary > 15000), experience INT NOT NULL CHECK (experience BETWEEN 0 AND 35), joining_year INT NOT NULL CHECK (joining_year <= 2026), status VARCHAR(20) NOT NULL CHECK (status IN ('Active','Inactive','On Leave')), bonus DECIMAL(10,2) NOT NULL CHECK (bonus >= 0), CHECK (experience <= age - 21), CHECK (experience < 10 OR salary >= 50000), CHECK ((department = 'IT' AND designation IN ('Developer','Tester','Team Lead')) OR (department = 'HR' AND designation IN ('HR Executive','HR Manager')) OR (department = 'Finance' AND designation IN ('Accountant','Finance Manager')) OR (department = 'Sales' AND designation IN ('Sales Executive','Sales Manager'))), CHECK ((status = 'Active') OR (status = 'Inactive' AND bonus = 0) OR (status = 'On Leave' AND bonus <= salary * 0.20)), CHECK (experience <= 2026 - joining_year));
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Rahul','rahul@example.com','9000000001','IT','Developer',25,40000,4,2022,'Active',5000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Priya','priya@example.com','9000000002','IT','Tester',28,48000,6,2020,'Active',8000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Amit','amit@example.com','9000000003','IT','Team Lead',40,80000,15,2011,'Active',15000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Neha','neha@example.com','9000000004','HR','HR Executive',24,30000,2,2024,'Inactive',0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Karan','karan@example.com','9000000005','HR','HR Manager',38,65000,12,2014,'Active',10000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Simran','simran@example.com','9000000006','Finance','Accountant',30,45000,7,2019,'On Leave',8000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Mohit','mohit@example.com','9000000007','Finance','Finance Manager',45,100000,20,2006,'Active',20000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Pooja','pooja@example.com','9000000008','Sales','Sales Executive',23,28000,1,2025,'On Leave',5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Arjun','arjun@example.com','9000000009','Sales','Sales Manager',35,55000,10,2016,'Inactive',0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Kavita','kavita@example.com','9000000010','IT','Developer',32,52000,8,2018,'Active',6000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES (NULL,'test1@example.com','9110000001','IT','Developer',25,40000,2,2024,'Active',1000);
+ERROR 1048 (23000): Column 'emp_name' cannot be null
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test',NULL,'9110000002','IT','Developer',25,40000,2,2024,'Active',1000);
+ERROR 1048 (23000): Column 'email' cannot be null
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test3@example.com','9110000003','IT','Developer',25,NULL,2,2024,'Active',1000);
+ERROR 1048 (23000): Column 'salary' cannot be null
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','rahul@example.com','9110000004','IT','Developer',25,40000,2,2024,'Active',1000);
+ERROR 1062 (23000): Duplicate entry 'rahul@example.com' for key 'emp12.email'
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test5@example.com','9000000001','IT','Developer',25,40000,2,2024,'Active',1000);
+ERROR 1062 (23000): Duplicate entry '9000000001' for key 'emp12.phone'
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test6@example.com','9110000006','IT','Developer',18,40000,0,2026,'Active',1000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_1' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test7@example.com','9110000007','IT','Developer',25,10000,2,2024,'Active',1000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_2' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test8@example.com','9110000008','IT','Developer',30,40000,-2,2024,'Active',1000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_3' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test9@example.com','9110000009','IT','Developer',25,40000,2,2024,'Active',-500);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_6' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test10@example.com','9110000010','IT','Developer',25,40000,2,2024,'Retired',0);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_10' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test11@example.com','9110000011','IT','Developer',25,60000,10,2016,'Active',5000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_7' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test12@example.com','9110000012','IT','Developer',40,35000,12,2014,'Active',5000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_8' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test13@example.com','9110000013','IT','HR Manager',30,40000,5,2021,'Active',5000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_9' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test14@example.com','9110000014','IT','Developer',30,50000,5,2021,'Inactive',5000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_10' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test15@example.com','9110000015','IT','Developer',30,50000,5,2021,'On Leave',15000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_10' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test16@example.com','9110000016','IT','Developer',40,60000,10,2020,'Active',5000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_11' is violated.
+mysql> INSERT INTO emp12 (emp_name,email,phone,department,designation,age,salary,experience,joining_year,status,bonus) VALUES ('Test','test17@example.com','9110000017','IT','Developer',25,40000,0,2027,'Active',1000);
+ERROR 3819 (HY000): Check constraint 'emp12_chk_11' is violated.
+mysql> SELECT * FROM emp12;3
++--------+----------+--------------------+------------+------------+-----------------+-----+-----------+------------+--------------+----------+----------+
+| emp_id | emp_name | email              | phone      | department | designation     | age | salary    | experience | joining_year | status   | bonus    |
++--------+----------+--------------------+------------+------------+-----------------+-----+-----------+------------+--------------+----------+----------+
+|      1 | Rahul    | rahul@example.com  | 9000000001 | IT         | Developer       |  25 |  40000.00 |          4 |         2022 | Active   |  5000.00 |
+|      2 | Priya    | priya@example.com  | 9000000002 | IT         | Tester          |  28 |  48000.00 |          6 |         2020 | Active   |  8000.00 |
+|      3 | Amit     | amit@example.com   | 9000000003 | IT         | Team Lead       |  40 |  80000.00 |         15 |         2011 | Active   | 15000.00 |
+|      4 | Neha     | neha@example.com   | 9000000004 | HR         | HR Executive    |  24 |  30000.00 |          2 |         2024 | Inactive |     0.00 |
+|      5 | Karan    | karan@example.com  | 9000000005 | HR         | HR Manager      |  38 |  65000.00 |         12 |         2014 | Active   | 10000.00 |
+|      6 | Simran   | simran@example.com | 9000000006 | Finance    | Accountant      |  30 |  45000.00 |          7 |         2019 | On Leave |  8000.00 |
+|      7 | Mohit    | mohit@example.com  | 9000000007 | Finance    | Finance Manager |  45 | 100000.00 |         20 |         2006 | Active   | 20000.00 |
+|      8 | Pooja    | pooja@example.com  | 9000000008 | Sales      | Sales Executive |  23 |  28000.00 |          1 |         2025 | On Leave |  5000.00 |
+|      9 | Arjun    | arjun@example.com  | 9000000009 | Sales      | Sales Manager   |  35 |  55000.00 |         10 |         2016 | Inactive |     0.00 |
+|     10 | Kavita   | kavita@example.com | 9000000010 | IT         | Developer       |  32 |  52000.00 |          8 |         2018 | Active   |  6000.00 |
++--------+----------+--------------------+------------+------------+-----------------+-----+-----------+------------+--------------+----------+----------+
+10 rows in set (0.00 sec)
+
+    -> SELECT COUNT(*) FROM emp12;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '3
+SELECT COUNT(*) FROM emp12' at line 1
+mysql> SELECT COUNT(*) FROM emp12;
++----------+
+| COUNT(*) |
++----------+
+|       10 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(*) FROM emp12;
++----------+
+| COUNT(*) |
++----------+
+|       10 |
++----------+
+1 row in set (0.00 sec)

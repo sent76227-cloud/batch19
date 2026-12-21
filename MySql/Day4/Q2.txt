@@ -1,0 +1,519 @@
+# Assignment 6 — Employee Management System
+
+**Use the `employees` table and sample data given below.**
+
+## Table Structure
+
+Create an `employees` table with the following columns:
+
+* `employee_id`
+* `employee_name`
+* `department`
+* `city`
+* `salary`
+* `joining_date`
+* `experience`
+* `age`
+* `gender`
+* `employment_type`
+* `skills`
+* `email`
+* `manager_id`
+
+### Data Type Requirements
+
+Use:
+
+* `ENUM` for `gender`
+* `ENUM` for `employment_type`
+* `SET` for `skills`
+* `DATE` for `joining_date`
+* `DATE` for any other date column if required
+* Allow appropriate columns such as `email` and `manager_id` to contain `NULL`
+
+Insert **at least 10 employees** with different values.
+
+Your data must include:
+
+* At least SOME different departments
+* At least SOME different cities
+* Some employees with `NULL` email
+* Some employees with `NULL` manager_id
+* Different employment types such as `FULL_TIME`, `PART_TIME`, `CONTRACT`, `INTERN`
+* Different combinations of skills using `SET`
+* Employees who joined before 2022
+* Employees who joined between 2022 and 2024
+* Employees who joined after 2024
+* Different salary ranges
+* Different experience levels
+* Both male and female employees
+
+---
+SQL Queries — Numbered Questions
+Q1. Find employees from IT, Finance, or HR who joined after '2023-01-01', have salary between ₹40,000 and ₹90,000, and have experience greater than 3 years.
+
+Q2. Find employees whose email is NULL, salary is greater than ₹50,000, and joining date is after '2022-01-01'.
+
+Q3. Find employees whose manager_id is NOT NULL, department is not HR, and salary is either below ₹40,000 or above ₹80,000.
+
+Q4. Find employees from Indore, Pune, or Delhi who joined between '2022-01-01' and '2025-12-31', have salary greater than ₹45,000, and experience of at least 3 years.
+
+Q5. Find employees who are FULL_TIME, have JAVA or PYTHON in their skills, salary greater than ₹50,000, and email is NOT NULL.
+
+Q6. Find employees whose name starts with A or S, joining date is after '2023-01-01', salary is between ₹30,000 and ₹80,000, and age is between 25 and 35.
+
+Q7. Find employees who belong to IT or Finance, have JAVA in skills, experience greater than 4 years, and salary is NOT between ₹50,000 and ₹80,000.
+
+Q8. Find employees whose department is IT, HR, or Marketing, city is not Mumbai, salary is greater than ₹40,000, and either email is NULL or manager_id is NULL.
+
+Q9. Find employees who joined after '2022-01-01', are not INTERN, have salary greater than ₹45,000, and have either SQL or PYTHON in their skills.
+
+Q10. Find employees whose salary is greater than ₹60,000 OR experience is greater than 7 years, but exclude employees from Mumbai and Bhopal.
+
+Q11. Find employees who joined between '2023-01-01' and '2026-12-31', belong to IT or Development, have salary greater than ₹50,000, and email is NOT NULL.
+
+Q12. Find employees whose name contains the letter a, department is not HR, salary is between ₹35,000 and ₹75,000, and joining date is after '2022-06-01'.
+
+Q13. Find employees who have both JAVA and SQL skills, salary greater than ₹55,000, experience greater than 3 years, and manager_id is NOT NULL.
+
+Q14. Find employees who have PYTHON or REACT skills, belong to IT or Development, joined after '2023-01-01', and salary is greater than ₹50,000.
+
+Q15. Find employees whose employment type is CONTRACT or PART_TIME, salary is greater than ₹35,000, joining date is between '2022-01-01' and '2025-12-31', and email is NOT NULL.
+
+Q16. Find employees whose gender is FEMALE, department is IT or Finance, salary is greater than ₹45,000, and experience is greater than 2 years.
+
+Q17. Find employees whose city is Indore, Pune, or Delhi, department is not HR, joining date is after '2023-01-01', salary is between ₹40,000 and ₹1,00,000, and manager_id is NOT NULL.
+
+Q18. Find employees whose salary is NOT between ₹30,000 and ₹60,000, experience is greater than 5 years, and either department is IT or Finance.
+
+Q19. Find employees whose email is NULL OR manager_id is NULL, but salary must be greater than ₹40,000 and joining date must be after '2022-01-01'.
+
+Q20. Find employees whose name starts with S OR contains a, department is IT or Finance, salary is between ₹40,000 and ₹90,000, and experience is at least 3 years.
+
+Q21. Find employees who joined between '2022-01-01' and '2025-12-31', are not from Mumbai or Bhopal, salary is greater than ₹50,000, and have JAVA in their skills.
+
+Q22. Find employees who are FULL_TIME, joined after '2023-01-01', have salary greater than ₹60,000, and have either JAVA + SQL or PYTHON + REACT skills.
+
+Q23. Find employees from IT, Finance, or Development whose salary is between ₹45,000 and ₹90,000, experience is greater than 3 years, email is NOT NULL, and manager_id is NOT NULL.
+
+Q24. Find employees whose joining date is after '2023-01-01', department is not HR, salary is greater than ₹50,000 OR experience is greater than 6 years, and city is not Mumbai.
+
+Q25. Find employees whose name starts with A or M, gender is FEMALE, employment type is FULL_TIME, salary is greater than ₹45,000, and email is NOT NULL.
+
+Q26. Find employees who have JAVA or SPRING in their skills, joined after '2022-01-01', salary is NOT between ₹40,000 and ₹70,000, and manager_id is NOT NULL.
+
+Q27. Find employees from Indore, Pune, or Delhi whose joining date is between '2023-01-01' and '2026-12-31', salary is between ₹40,000 and ₹1,00,000, experience is greater than 2 years, and either email or manager_id is NULL.
+
+Q28. Find employees belonging to IT or Development, whose name contains a, skills contain JAVA or PYTHON, salary is greater than ₹50,000, joining date is after '2023-01-01', and email is NOT NULL.
+
+Q29. Find employees whose department is IT, Finance, or Development, city is not Mumbai or Bhopal, salary is between ₹40,000 and ₹90,000, experience is greater than 3 years, skills contain SQL, and manager_id is NOT NULL. Display the result ordered by salary in descending order.
+
+Q30. Find employees whose name starts with S OR contains a, department is IT or Finance, joining date is between '2023-01-01' and '2026-12-31', salary is between ₹40,000 and ₹1,00,000, experience is greater than 2 years, email is NOT NULL, manager_id is NOT NULL, skills contain JAVA or PYTHON, and city is Indore, Pune, or Delhi. Display the result first by department ascending and then by salary descending.
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+9 rows in set (0.10 sec)
+
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| account              |
+| emp01                |
+| emp02                |
+| employee             |
+| orders               |
+| products             |
+| staff_update         |
++----------------------+
+7 rows in set (0.07 sec)
+
+mysql> select * from emp02;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      1 | Aarav    | IT          | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker      | aarav@gmail.com  |        101 |
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      3 | Rahul    | HR          | Delhi  |  38000 | 2022-03-10   |          3 |   26 | male   | part_time       | css,c                   | NULL             |        103 |
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|      5 | Suresh   | IT          | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker           | NULL             |       NULL |
+|      6 | Priya    | Marketing   | Indore |  42000 | 2026-01-15   |          1 |   23 | female | intern          | css,js                  | priya@gmail.com  |       NULL |
+|      7 | Mohit    | Finance     | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++              | mohit@gmail.com  |        104 |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node            | NULL             |        101 |
+|      9 | Karan    | Development | Indore |  48000 | 2022-12-01   |          2 |   24 | male   | part_time       | css,js,c                | karan@gmail.com  |       NULL |
+|     10 | Meera    | HR          | Mumbai |  72000 | 2025-07-22   |          7 |   32 | female | full_time       | python,typescript       | meera@gmail.com  |        103 |
+|     11 | Sahil    | IT          | Delhi  |  35000 | 2021-08-14   |          1 |   22 | male   | intern          | python,c                | NULL             |       NULL |
+|     12 | Aditi    | Finance     | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++                | aditi@gmail.com  |        104 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
+|     14 | Sakshi   | Marketing   | Indore |  45000 | 2023-01-19   |          2 |   25 | female | part_time       | css,js,typescript       | NULL             |       NULL |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c           | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+15 rows in set (0.06 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE department IN ('IT', 'Finance', 'HR')
+    ->   AND joining_date > '2023-01-01'
+    ->   AND salary BETWEEN 40000 AND 90000
+    ->   AND experience > 3;^C
+mysql>
+mysql> SELECT * FROM employees WHERE department IN ('IT','Finance','HR') AND joining_date > '2023-01-01' AND salary BETWEEN 40000 AND 90000 AND experience > 3;
+ERROR 1146 (42S02): Table 'company_db.employees' doesn't exist
+mysql> SELECT * FROM emp02 WHERE department IN ('IT','Finance','HR') AND joining_date > '2023-01-01' AND salary BETWEEN 40000 AND 90000 AND experience > 3;
+ERROR 1054 (42S22): Unknown column 'department' in 'where clause'
+mysql> desc emp02
+    -> ^C
+mysql> desc emp02;
++-----------------+------------------------------------------------------------------------+------+-----+---------+----------------+
+| Field           | Type                                                                   | Null | Key | Default | Extra          |
++-----------------+------------------------------------------------------------------------+------+-----+---------+----------------+
+| emp_id          | int                                                                    | NO   | PRI | NULL    | auto_increment |
+| emp_name        | varchar(50)                                                            | YES  |     | NULL    |                |
+| dept            | varchar(50)                                                            | YES  |     | NULL    |                |
+| city            | varchar(50)                                                            | YES  |     | NULL    |                |
+| salary          | int                                                                    | YES  |     | NULL    |                |
+| joining_date    | date                                                                   | YES  |     | NULL    |                |
+| experience      | int                                                                    | YES  |     | NULL    |                |
+| age             | int                                                                    | YES  |     | NULL    |                |
+| gender          | enum('male','female','other')                                          | YES  |     | NULL    |                |
+| employment_type | enum('full_time','part_time','contract','intern')                      | YES  |     | NULL    |                |
+| skills          | set('java','python','css','js','docker','c++','c','node','typescript') | YES  |     | NULL    |                |
+| email           | varchar(50)                                                            | YES  |     | NULL    |                |
+| manager_id      | int                                                                    | YES  |     | NULL    |                |
++-----------------+------------------------------------------------------------------------+------+-----+---------+----------------+
+13 rows in set (0.03 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','Finance','HR') AND joining_date > '2023-01-01' AND salary BETWEEN 40000 AND 90000 AND experience > 3;
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+| emp_id | emp_name | dept    | city   | salary | joining_date | experience | age  | gender | employment_type | skills            | email           | manager_id |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+|      2 | Sneha    | Finance | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js         | sneha@gmail.com |        102 |
+|      8 | Simran   | IT      | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node      | NULL            |        101 |
+|     10 | Meera    | HR      | Mumbai |  72000 | 2025-07-22   |          7 |   32 | female | full_time       | python,typescript | meera@gmail.com |        103 |
+|     15 | Om       | IT      | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c     | om@gmail.com    |        102 |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+4 rows in set (0.06 sec)
+
+mysql> SELECT * FROM emp02 WHERE email IS NULL AND salary > 50000 AND joining_date > '2022-01-01';
++--------+----------+------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-------+------------+
+| emp_id | emp_name | dept | city   | salary | joining_date | experience | age  | gender | employment_type | skills        | email | manager_id |
++--------+----------+------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-------+------------+
+|      5 | Suresh   | IT   | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker | NULL  |       NULL |
+|      8 | Simran   | IT   | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node  | NULL  |        101 |
++--------+----------+------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE manager_id IS NOT NULL AND dept <> 'HR' AND (salary < 40000 OR salary > 80000);
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|      7 | Mohit    | Finance     | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++              | mohit@gmail.com  |        104 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE city IN ('Indore','Pune','Delhi') AND joining_date BETWEEN '2022-01-01' AND '2025-12-31' AND salary > 45000 AND experience >= 3;
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+| emp_id | emp_name | dept    | city | salary | joining_date | experience | age  | gender | employment_type | skills       | email           | manager_id |
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+|      2 | Sneha    | Finance | Pune |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js    | sneha@gmail.com |        102 |
+|      8 | Simran   | IT      | Pune |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node | NULL            |        101 |
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE employment_type = 'full_time' AND (skills LIKE '%java%' OR skills LIKE '%python%') AND salary > 50000 AND email IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      1 | Aarav    | IT          | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker      | aarav@gmail.com  |        101 |
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|      7 | Mohit    | Finance     | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++              | mohit@gmail.com  |        104 |
+|     10 | Meera    | HR          | Mumbai |  72000 | 2025-07-22   |          7 |   32 | female | full_time       | python,typescript       | meera@gmail.com  |        103 |
+|     12 | Aditi    | Finance     | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++                | aditi@gmail.com  |        104 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+7 rows in set (0.06 sec)
+
+mysql> SELECT * FROM emp02 WHERE (emp_name LIKE 'A%' OR emp_name LIKE 'S%') AND joining_date > '2023-01-01' AND salary BETWEEN 30000 AND 80000 AND age BETWEEN 25 AND 35;
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+| emp_id | emp_name | dept      | city   | salary | joining_date | experience | age  | gender | employment_type | skills            | email           | manager_id |
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+|      2 | Sneha    | Finance   | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js         | sneha@gmail.com |        102 |
+|      5 | Suresh   | IT        | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker     | NULL            |       NULL |
+|      8 | Simran   | IT        | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node      | NULL            |        101 |
+|     12 | Aditi    | Finance   | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++          | aditi@gmail.com |        104 |
+|     14 | Sakshi   | Marketing | Indore |  45000 | 2023-01-19   |          2 |   25 | female | part_time       | css,js,typescript | NULL            |       NULL |
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','Finance') AND skills LIKE '%java%' AND experience > 4 AND salary NOT BETWEEN 50000 AND 80000;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','HR','Marketing') AND city <> 'Mumbai' AND salary > 40000 AND (email IS NULL OR manager_id IS NULL);
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+| emp_id | emp_name | dept      | city   | salary | joining_date | experience | age  | gender | employment_type | skills            | email           | manager_id |
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+|      5 | Suresh   | IT        | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker     | NULL            |       NULL |
+|      6 | Priya    | Marketing | Indore |  42000 | 2026-01-15   |          1 |   23 | female | intern          | css,js            | priya@gmail.com |       NULL |
+|      8 | Simran   | IT        | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node      | NULL            |        101 |
+|     14 | Sakshi   | Marketing | Indore |  45000 | 2023-01-19   |          2 |   25 | female | part_time       | css,js,typescript | NULL            |       NULL |
++--------+----------+-----------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE joining_date > '2022-01-01' AND employment_type <> 'intern' AND salary > 45000 AND (skills LIKE '%sql%' OR skills LIKE '%python%');
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      5 | Suresh   | IT          | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker           | NULL             |       NULL |
+|     10 | Meera    | HR          | Mumbai |  72000 | 2025-07-22   |          7 |   32 | female | full_time       | python,typescript       | meera@gmail.com  |        103 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c           | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (salary > 60000 OR experience > 7) AND city NOT IN ('Mumbai','Bhopal');
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      1 | Aarav    | IT          | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker      | aarav@gmail.com  |        101 |
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      7 | Mohit    | Finance     | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++              | mohit@gmail.com  |        104 |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node            | NULL             |        101 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE joining_date BETWEEN '2023-01-01' AND '2026-12-31' AND dept IN ('IT','Development') AND salary > 50000 AND email IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c           | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE emp_name LIKE '%a%' AND dept <> 'HR' AND salary BETWEEN 35000 AND 75000 AND joining_date > '2022-06-01';
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills            | email           | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js         | sneha@gmail.com |        102 |
+|      6 | Priya    | Marketing   | Indore |  42000 | 2026-01-15   |          1 |   23 | female | intern          | css,js            | priya@gmail.com |       NULL |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node      | NULL            |        101 |
+|      9 | Karan    | Development | Indore |  48000 | 2022-12-01   |          2 |   24 | male   | part_time       | css,js,c          | karan@gmail.com |       NULL |
+|     12 | Aditi    | Finance     | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++          | aditi@gmail.com |        104 |
+|     14 | Sakshi   | Marketing   | Indore |  45000 | 2023-01-19   |          2 |   25 | female | part_time       | css,js,typescript | NULL            |       NULL |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE FIND_IN_SET('java', skills) > 0 AND salary > 55000 AND experience > 3 AND manager_id IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      1 | Aarav    | IT          | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker      | aarav@gmail.com  |        101 |
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node            | NULL             |        101 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c           | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (FIND_IN_SET('python', skills) > 0 OR FIND_IN_SET('typescript', skills) > 0) AND dept IN ('IT','Development') AND joining_date > '2023-01-01' AND salary > 50000;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|      5 | Suresh   | IT          | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker           | NULL             |       NULL |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c           | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE employment_type IN ('contract','part_time') AND salary > 35000 AND joining_date BETWEEN '2022-01-01' AND '2025-12-31' AND email IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-----------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills        | email           | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-----------------+------------+
+|      9 | Karan    | Development | Indore |  48000 | 2022-12-01   |          2 |   24 | male   | part_time       | css,js,c      | karan@gmail.com |       NULL |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c | om@gmail.com    |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+---------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE gender = 'female' AND dept IN ('IT','Finance') AND salary > 45000 AND experience > 2;
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+| emp_id | emp_name | dept    | city   | salary | joining_date | experience | age  | gender | employment_type | skills       | email           | manager_id |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+|      2 | Sneha    | Finance | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js    | sneha@gmail.com |        102 |
+|      8 | Simran   | IT      | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node | NULL            |        101 |
+|     12 | Aditi    | Finance | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++     | aditi@gmail.com |        104 |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------+-----------------+------------+
+3 rows in set (0.04 sec)
+
+mysql> SELECT * FROM emp02 WHERE city IN ('Indore','Pune','Delhi') AND dept <> 'HR' AND joining_date > '2023-01-01' AND salary BETWEEN 40000 AND 100000 AND manager_id IS NOT NULL;
++--------+----------+-------------+------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      2 | Sneha    | Finance     | Pune |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      8 | Simran   | IT          | Pune |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node            | NULL             |        101 |
+|     13 | Manish   | Development | Pune |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE salary NOT BETWEEN 30000 AND 60000 AND experience > 5 AND dept IN ('IT','Finance');
++--------+----------+---------+-------+--------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+| emp_id | emp_name | dept    | city  | salary | joining_date | experience | age  | gender | employment_type | skills     | email           | manager_id |
++--------+----------+---------+-------+--------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+|      7 | Mohit    | Finance | Delhi |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++ | mohit@gmail.com |        104 |
++--------+----------+---------+-------+--------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (email IS NULL OR manager_id IS NULL) AND salary > 40000 AND joining_date > '2022-01-01';
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills            | email           | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+|      5 | Suresh   | IT          | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker     | NULL            |       NULL |
+|      6 | Priya    | Marketing   | Indore |  42000 | 2026-01-15   |          1 |   23 | female | intern          | css,js            | priya@gmail.com |       NULL |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node      | NULL            |        101 |
+|      9 | Karan    | Development | Indore |  48000 | 2022-12-01   |          2 |   24 | male   | part_time       | css,js,c          | karan@gmail.com |       NULL |
+|     14 | Sakshi   | Marketing   | Indore |  45000 | 2023-01-19   |          2 |   25 | female | part_time       | css,js,typescript | NULL            |       NULL |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------+-----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (emp_name LIKE 'S%' OR emp_name LIKE '%a%') AND dept IN ('IT','Finance') AND salary BETWEEN 40000 AND 90000 AND experience >= 3;
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+| emp_id | emp_name | dept    | city   | salary | joining_date | experience | age  | gender | employment_type | skills             | email           | manager_id |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+|      1 | Aarav    | IT      | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker | aarav@gmail.com |        101 |
+|      2 | Sneha    | Finance | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js          | sneha@gmail.com |        102 |
+|      5 | Suresh   | IT      | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker      | NULL            |       NULL |
+|      8 | Simran   | IT      | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node       | NULL            |        101 |
+|     12 | Aditi    | Finance | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++           | aditi@gmail.com |        104 |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE joining_date BETWEEN '2022-01-01' AND '2025-12-31' AND city NOT IN ('Mumbai','Bhopal') AND salary > 50000 AND FIND_IN_SET('java', skills) > 0;
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+| emp_id | emp_name | dept | city | salary | joining_date | experience | age  | gender | employment_type | skills       | email | manager_id |
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+|      8 | Simran   | IT   | Pune |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node | NULL  |        101 |
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','Finance','Development') AND salary BETWEEN 45000 AND 90000 AND experience > 3 AND email IS NOT NULL AND manager_id IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills               | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+|      1 | Aarav    | IT          | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker   | aarav@gmail.com  |        101 |
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js            | sneha@gmail.com  |        102 |
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript | ananya@gmail.com |        101 |
+|      7 | Mohit    | Finance     | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++           | mohit@gmail.com  |        104 |
+|     15 | Om       | IT          | Mumbai |  62000 | 2025-11-30   |          4 |   28 | other  | contract        | java,python,c        | om@gmail.com     |        102 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE joining_date > '2023-01-01' AND dept <> 'HR' AND (salary > 50000 OR experience > 6) AND city <> 'Mumbai';
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      2 | Sneha    | Finance     | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js               | sneha@gmail.com  |        102 |
+|      5 | Suresh   | IT          | Bhopal |  55000 | 2024-08-05   |          3 |   25 | male   | contract        | python,docker           | NULL             |       NULL |
+|      8 | Simran   | IT          | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node            | NULL             |        101 |
+|     12 | Aditi    | Finance     | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++                | aditi@gmail.com  |        104 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (emp_name LIKE 'A%' OR emp_name LIKE 'M%') AND gender = 'female' AND employment_type = 'full_time' AND salary > 45000 AND email IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills               | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript | ananya@gmail.com |        101 |
+|     10 | Meera    | HR          | Mumbai |  72000 | 2025-07-22   |          7 |   32 | female | full_time       | python,typescript    | meera@gmail.com  |        103 |
+|     12 | Aditi    | Finance     | Bhopal |  58000 | 2024-04-09   |          3 |   26 | female | full_time       | java,c++             | aditi@gmail.com  |        104 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+----------------------+------------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (FIND_IN_SET('java', skills) > 0 OR FIND_IN_SET('docker', skills) > 0) AND joining_date > '2022-01-01' AND salary NOT BETWEEN 40000 AND 70000 AND manager_id IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE city IN ('Indore','Pune','Delhi') AND joining_date BETWEEN '2023-01-01' AND '2026-12-31' AND salary BETWEEN 40000 AND 100000 AND experience > 2 AND (email IS NULL OR manager_id IS NULL);
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+| emp_id | emp_name | dept | city | salary | joining_date | experience | age  | gender | employment_type | skills       | email | manager_id |
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+|      8 | Simran   | IT   | Pune |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node | NULL  |        101 |
++--------+----------+------+------+--------+--------------+------------+------+--------+-----------------+--------------+-------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','Development') AND emp_name LIKE '%a%' AND (FIND_IN_SET('java', skills) > 0 OR FIND_IN_SET('python', skills) > 0) AND salary > 50000 AND joining_date > '2023-01-01' AND email IS NOT NULL;
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+| emp_id | emp_name | dept        | city   | salary | joining_date | experience | age  | gender | employment_type | skills                  | email            | manager_id |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+|      4 | Ananya   | Development | Mumbai |  90000 | 2025-02-12   |          6 |   30 | female | full_time       | java,node,typescript    | ananya@gmail.com |        101 |
+|     13 | Manish   | Development | Pune   |  95000 | 2026-03-11   |          9 |   36 | male   | full_time       | java,python,docker,node | manish@gmail.com |        101 |
++--------+----------+-------------+--------+--------+--------------+------------+------+--------+-----------------+-------------------------+------------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE dept IN ('IT','Finance','Development') AND city NOT IN ('Mumbai','Bhopal') AND salary BETWEEN 40000 AND 90000 AND experience > 3 AND manager_id IS NOT NULL ORDER BY salary DESC;
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+| emp_id | emp_name | dept    | city   | salary | joining_date | experience | age  | gender | employment_type | skills             | email           | manager_id |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+|      7 | Mohit    | Finance | Delhi  |  82000 | 2020-11-25   |          8 |   35 | male   | full_time       | python,c++         | mohit@gmail.com |        104 |
+|      1 | Aarav    | IT      | Indore |  75000 | 2021-04-15   |          5 |   28 | male   | full_time       | java,python,docker | aarav@gmail.com |        101 |
+|      8 | Simran   | IT      | Pune   |  68000 | 2023-09-18   |          4 |   29 | female | contract        | java,js,node       | NULL            |        101 |
+|      2 | Sneha    | Finance | Pune   |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js          | sneha@gmail.com |        102 |
++--------+----------+---------+--------+--------+--------------+------------+------+--------+-----------------+--------------------+-----------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM emp02 WHERE (emp_name LIKE 'S%' OR emp_name LIKE '%a%') AND dept IN ('IT','Finance') AND joining_date BETWEEN '2023-01-01' AND '2026-12-31' AND salary BETWEEN 40000 AND 100000 AND experience > 2 AND email IS NOT NULL AND manager_id IS NOT NULL AND (FIND_IN_SET('java', skills) > 0 OR FIND_IN_SET('python', skills) > 0) AND city IN ('Indore','Pune','Delhi') ORDER BY dept ASC, salary DESC;
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+-----------+-----------------+------------+
+| emp_id | emp_name | dept    | city | salary | joining_date | experience | age  | gender | employment_type | skills    | email           | manager_id |
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+-----------+-----------------+------------+
+|      2 | Sneha    | Finance | Pune |  65000 | 2023-06-20   |          4 |   27 | female | full_time       | python,js | sneha@gmail.com |        102 |
++--------+----------+---------+------+--------+--------------+------------+------+--------+-----------------+-----------+-----------------+------------+
+1 row in set (0.00 sec)

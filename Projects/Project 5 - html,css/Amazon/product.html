@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Product</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a class="logo" href="index.html"><img src="amazon_logo.png" alt="Amazon"></a>
+            <a class="location" href="shop.html"><small>Deliver to</small><strong>India</strong></a>
+            <form class="search" action="shop.html"><input type="search" name="q" placeholder="Search products"><button type="submit">Search</button></form>
+            <a class="nav-link" href="signin.html"><small>Hello, sign in</small><strong>Account</strong></a>
+            <a class="nav-link" href="orders.html"><small>Returns</small><strong>&amp; Orders</strong></a>
+            <a class="nav-link cart-link" href="cart.html">Cart</a>
+        </div>
+        <nav class="categories">
+            <a href="index.html">Home</a><a href="shop.html">Today's Deals</a><a href="shop.html">Electronics</a>
+            <a href="shop.html">Home</a><a href="shop.html">Fashion</a><a href="shop.html">Customer Service</a>
+        </nav>
+    </header>
+    <main class="page-content">
+        <p class="breadcrumb"><a href="index.html">Home</a> › <a href="shop.html">Electronics</a> › Wireless headphones</p>
+        <section class="product-details">
+            <img class="product-photo" src="box4_image.jpg" alt="Wireless headphones">
+            <div class="product-description">
+                <h1>Wireless headphones</h1>
+                <p class="rating">★★★★☆ <span>4.3 out of 5 · 4,109 ratings</span></p>
+                <hr>
+                <p class="price">₹2,499</p>
+                <p>Comfortable wireless listening for your commute, calls, and downtime.</p>
+                <ul>
+                    <li>Comfortable over-ear fit</li>
+                    <li>Easy wireless connection</li>
+                    <li>Made for everyday listening</li>
+                </ul>
+            </div>
+            <aside class="buy-box">
+                <p class="price">₹2,499</p>
+                <p>FREE delivery on eligible orders.</p>
+                <p class="in-stock">In stock</p>
+                <label for="quantity">Quantity:</label>
+                <select id="quantity" name="quantity">
+                    <option>1</option><option>2</option><option>3</option>
+                </select>
+                <p>Ships from and sold by Amazon.</p>
+                <a class="button" href="cart.html">Add to cart</a>
+                <a class="button yellow" href="checkout.html">Buy now</a>
+            </aside>
+        </section>
+    </main>
+    <footer>
+        <a class="back-top" href="#">Back to top</a>
+        <div class="footer-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="orders.html">Your orders</a><a href="cart.html">Your cart</a></div>
+        <p class="copyright">Practice storefront made with HTML and CSS.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello , Guyss  </h1>
+    <form acction = "index.html">
+        <label  for = "username"> Name :</label>
+        <input type="text" id = "username" placeholder="enter user namer here" required value = "deepikan">
+        <br>
+        <label for = "pass">password: </label>
+        <input type="password" id = "pass" placeholder="valid password" maxlength="5" minlength = >
+        <br>
+        <br>
+        <label>Gender</label>
+        <input type="radio" id ="male" name = "gender" value = "Male">
+        <label for = "male">Male</label>
+        <input type = "radio" id = "female" name = "gender" value = "Female">
+        <label for = "female" >Female</label>
+        <input type = "radio" id = "other" name = "gender" value="other">
+        <label for = "other"></label>
+
+
+        <br>
+        <br>
+        <label for = "age"> Age</label>
+        <input id = "age" type = "number" min = "18" max = "70">
+        <br>
+        <br>
+
+
+        <label>Skills</label>
+        <input type = "checkbox" id = "java" name = "Skills" values = "java">
+        <label for = "java"> java</label>
+
+        <input type="checkbox" id = "python" name = "skills" value="python">
+        <label for ="python ">Python </label>
+
+
+
+        <br>
+        <br>
+        <label for = "resume" > Upload resume</label>
+        <input type= "file"  accept="images/*" id = "resume" name = "resume">
+        <br>
+        <br>
+
+        <br>
+        <label for = "color">Select your color</label>
+        <input type ="color" id = "color" name = "color">
+
+        <br>
+        <input type = "hidden"  name="userid" value="101" >
+        <br>
+        <br>
+        <input type = "checkbox" id  = "terms" values = "yes" checked>
+        <label for = "terms"  >Accept terms and conditions</label>
+
+        <br>
+        <label for = "address">Address</label>
+        <textarea id = "address" name = "address" rows="5" cols="40" ></textarea>
+
+        <br>
+        <label for = "city">City</label>
+        <select id = "city" name = "city">
+            <option value = "" disabled selected>Select city</option>
+            <option value="indore "> Indore</option>
+            <option value = "Goa">Goa</option>
+            <option value="delhi">Delhi</option>
+            
+        </select>
+        <br>
+        <input type="submit">
+        <button type = "submit"> Resiger now</button>
+        <input type = "reset">
+    </form>
+</body>
+</html>

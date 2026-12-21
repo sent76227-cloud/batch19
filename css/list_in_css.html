@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    ul{
+        list-style-type: none;
+    }
+    #t1{
+        list-style-image: url(img01.jpeg);
+        width: 50px;
+        height: 50px;
+    }
+    li::before{
+        content: "$";
+
+        color: pink;
+    }
+</style>
+<body>
+    <ul>
+        <li>Home</li>
+        <li>about us</li>
+        <li>contact me</li>
+    </ul>
+    <ul id = "t1">
+        <li>python</li>
+        <li>java</li>
+        <li>css</li>
+    </ul>
+</body>
+</html>

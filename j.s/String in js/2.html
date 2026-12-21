@@ -1,0 +1,39 @@
+<!-- 
+2. Reverse Sentence + Reverse Each Word
+
+Secret Military Communication Decoder
+A defense organization stores highly confidential messages in encrypted form.
+To decode the message:
+
+1. Reverse the entire sentence.
+2. Reverse every individual word.
+3. Store the final result back into the original string variable.
+
+You must use the split() method.
+Input:
+
+
+Python is powerful
+
+
+Output:
+
+
+lufrewop si nohtyP -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Special Characters</title>
+</head>
+<body>
+    <script>
+      str= prompt("enter string :")
+      var final="";
+      for(i=str.length;i>0;i--){
+           final+=str[i-1]
+      }
+      console.log(final)
+    </script>
+</body>

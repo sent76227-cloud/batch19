@@ -1,0 +1,823 @@
+Assignment 1— Employee Management System
+
+
+You are developing an Employee Management System for a company.
+
+Create an employees table with the following information:
+
+Employee ID
+Employee Name
+Department
+City
+Salary
+Experience in years
+Age
+Joining Date
+
+Sample Data
+
+Insert at least 15 employees with different values.
+
+Your data must include:
+
+At least 4 different departments — IT, HR, Finance, Sales
+At least 5 different cities — Indore, Bhopal, Pune, Mumbai, Bangalore
+Salaries ranging from ₹30,000 to ₹1,00,000
+Experience ranging from 1 to 10 years
+Age ranging from 22 to 40 years
+Joining dates from 2020 to 2026
+Some employees should have the same department
+Some employees should have the same city
+Some employees should have similar salaries
+Include employees who joined in different years
+
+
+
+
+
+Write SQL queries to find:
+=============================
+
+Employees whose salary is greater than ₹60,000.
+Employees whose salary is less than ₹50,000.
+Employees whose age is greater than 30.
+Employees whose experience is greater than or equal to 5 years.
+Employees working in IT or Finance.
+Employees working in IT, HR, or Sales.
+Employees not working in IT or HR.
+Employees from Indore or Pune.
+Employees who are not from Indore, Mumbai, or Bhopal.
+Employees whose salary is between ₹40,000 and ₹70,000.
+Employees whose age is between 25 and 35.
+Employees whose experience is between 3 and 7 years.
+Employees who joined between 2022 and 2025.
+
+
+
+
+
+
+
+
+Employees who joined before 2023.
+Employees who joined after 2024.
+Employees from Indore AND working in IT.
+Employees working in IT AND having salary greater than ₹70,000.
+Employees whose salary is between ₹50,000 and ₹90,000 AND experience is greater than 4 years.
+
+
+Employees working in IT or Finance AND salary greater than ₹60,000.
+
+Employees whose joining date is between 2021 and 2024 AND salary is greater than ₹50,000.
+
+Employees whose salary is not between ₹40,000 and ₹70,000.
+
+Employees whose department is not IT, HR, or Sales.
+
+
+
+
+
+
+
+Employees whose joining date is not between 2022 and 2025.
+
+Employees from Indore or Pune, whose salary is between ₹45,000 and ₹80,000, and whose experience is more than 3 years.
+
+Employees who did not join between 2020 and 2023 and whose salary is greater than ₹60,000.
+
+Find employees who are from Indore, Pune, or Bangalore, whose salary is between ₹50,000 and ₹90,000, and whose experience is at least 4 years.
+
+
+
+Find employees who are not from Bhopal or Mumbai, are not working in HR, and joined between 2021 and 2025.
+
+
+Find employees working in IT or Finance, whose salary is greater than ₹60,000, whose age is between 25 and 35, and who joined after 2022.
+
+Find employees whose salary is NOT between ₹40,000 and ₹75,000, whose experience is between 2 and 8 years, and who are not working in Sales.
+
+Find employees who are from Indore or Pune, working in IT, Finance, or HR, with salary between ₹45,000 and ₹85,000, and who joined between 2020 and 2024.
+----------------------------------------------------------------------------------------------------------
+
+
+
+
+Assignment 2 — Product Management System
+Table: products
+
+Create a products table with:
+
+Product ID
+Product Name
+Category
+Brand
+City
+Price
+Stock
+Rating
+Manufacturing Date
+Data Requirements
+
+Insert at least 8 products.
+
+Your data should include:
+
+Categories: Electronics, Furniture, Clothing, Grocery
+At least 5 different brands
+Cities: Indore, Bhopal, Pune, Mumbai, Delhi
+Price: ₹500 to ₹1,00,000
+Stock: 0 to 100
+Rating: 1 to 5
+Manufacturing dates from 2021 to 2026
+Some products with the same category
+Some products with the same brand
+Some similar prices
+Some products with zero stock
+
+SQL Queries
+1. Find products whose price is greater than ₹30,000 AND rating is at least 4, but exclude products from Mumbai.
+
+2. Find products whose stock is less than 20 OR price is greater than ₹75,000, and whose category is not Grocery.
+
+3. Find products whose price is between ₹15,000 and ₹60,000 AND rating is between 3 and 5, and which were manufactured after 2022.
+
+4. Find products from Indore, Pune, or Delhi whose price is greater than ₹20,000 AND stock is not 0.
+
+5. Find products belonging to Electronics or Furniture using IN.
+
+6. Find products belonging to Electronics, Clothing, or Grocery using IN.
+
+7. Find products that are not from Indore or Bhopal using NOT IN.
+
+8. Find products whose brand is not Samsung, LG, or Sony.
+
+9. Find products whose price is between ₹10,000 and ₹50,000.
+
+10. Find products whose stock is between 20 and 60.
+
+11. Find products whose rating is between 3 and 5, and whose price is greater than ₹20,000.
+
+12. Find products manufactured between 2023 and 2025, whose category is Electronics or Furniture.
+
+13. Find products whose name starts with S.
+
+14. Find products whose name contains phone anywhere.
+
+15. Find products whose brand ends with a.
+
+16. Find products from Indore or Pune, whose price is between ₹20,000 and ₹70,000, and whose rating is at least 4.
+
+17. Find products belonging to Electronics or Furniture, whose stock is greater than 10, whose price is less than ₹60,000, and whose manufacturing date is after 2022.
+
+18. Find products whose name contains the letter a, whose price is NOT between ₹10,000 and ₹50,000, and whose stock is greater than 5.
+
+19. Find products manufactured between 2022 and 2025, belonging to Electronics, Clothing, or Furniture, having a rating greater than 3, and whose city is not Mumbai.
+
+20. Find products whose name starts with S or M, whose city is not Indore or Mumbai, whose price is between ₹15,000 and ₹80,000, whose rating is at least 4, and whose manufacturing date is after 2023.
+
+
+-----------------------------------------------------------------------------------------------
+
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+9 rows in set (0.10 sec)
+
+mysql> company_db'
+    '> ^C
+mysql> company_db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'company_db' at line 1
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| employee             |
++----------------------+
+1 row in set (0.02 sec)
+
+mysql> desc employee;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| employee_id   | int         | NO   | PRI | NULL    | auto_increment |
+| employee_name | varchar(50) | YES  |     | NULL    |                |
+| age           | int         | YES  |     | NULL    |                |
+| department    | varchar(50) | YES  |     | NULL    |                |
+| designation   | varchar(50) | YES  |     | NULL    |                |
+| salary        | int         | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+6 rows in set (0.02 sec)
+
+mysql> create table emp01(emp_id int primary auto_increment,emp_name varchar(20),dept varchar(20),city varchar (20) ,salary int,experience_year int,age int,joining_data date);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto_increment,emp_name varchar(20),dept varchar(20),city varchar (20) ,salary i' at line 1
+mysql> create table emp01(emp_id int primary key auto_increment,emp_name varchar(20),dept varchar(20),city varchar (20) ,salary int,experience_year int,age int,joining_data date);
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> desc emp01;
++-----------------+-------------+------+-----+---------+----------------+
+| Field           | Type        | Null | Key | Default | Extra          |
++-----------------+-------------+------+-----+---------+----------------+
+| emp_id          | int         | NO   | PRI | NULL    | auto_increment |
+| emp_name        | varchar(20) | YES  |     | NULL    |                |
+| dept            | varchar(20) | YES  |     | NULL    |                |
+| city            | varchar(20) | YES  |     | NULL    |                |
+| salary          | int         | YES  |     | NULL    |                |
+| experience_year | int         | YES  |     | NULL    |                |
+| age             | int         | YES  |     | NULL    |                |
+| joining_data    | date        | YES  |     | NULL    |                |
++-----------------+-------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> insert into emp01(emp_name,dept,city,salary,experience_year,age,joining_data) values (INSERT INTO employees (emp_name, dept, city, salary, experience_year, age, joining_data) VALUES ('Amit Sharma', 'IT', 'Indore', 55000, 3, 25, '2022-06-15'), ('Priya Verma', 'HR', 'Bhopal', 40000, 2, 24, '2023-04-10'), ('Rahul Patel', 'Finance', 'Pune', 75000, 6, 32, '2020-08-20'), ('Neha Singh', 'Sales', 'Mumbai', 35000, 1, 22, '2025-01-12'), ('Rohit Jain', 'IT', 'Bangalore', 90000, 8, 35, '2020-03-18'), ('Pooja Yadav', 'HR', 'Indore', 45000, 4, 28, '2021-07-25'), ('Vikas Gupta', 'Finance', 'Bhopal', 65000, 5, 30, '2022-11-05'), ('Anjali Mishra', 'Sales', 'Pune', 50000, 3, 26, '2023-09-14'), ('Karan Mehta', 'IT', 'Mumbai', 100000, 10, 40, '2020-02-10'), ('Sneha Joshi', 'HR', 'Bangalore', 30000, 1, 23, '2026-01-20'), ('Deepak Soni', 'Finance', 'Indore', 80000, 7, 34, '2021-05-16'), ('Riya Thakur', 'Sales', 'Bhopal', 55000, 4, 27, '2024-02-28'), ('Mohit Verma', 'IT', 'Pune', 70000, 6, 31, '2022-12-12'), ('Kavita Rao', 'Finance', 'Mumbai', 40000, 2, 25, '2025-06-08'), ('Arjun Malhotra', 'Sales', 'Bangalore', 60000, 5, 29, '2024-10-01');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INTO employees (emp_name, dept, city, salary, experience_year, age, joining_data' at line 1
+mysql> INSERT INTO employees (emp_name, dept, city, salary, experience_year, age, joining_data) VALUES ('Amit Sharma', 'IT', 'Indore', 55000, 3, 25, '2022-06-15'), ('Priya Verma', 'HR', 'Bhopal', 40000, 2, 24, '2023-04-10'), ('Rahul Patel', 'Finance', 'Pune', 75000, 6, 32, '2020-08-20'), ('Neha Singh', 'Sales', 'Mumbai', 35000, 1, 22, '2025-01-12'), ('Rohit Jain', 'IT', 'Bangalore', 90000, 8, 35, '2020-03-18'), ('Pooja Yadav', 'HR', 'Indore', 45000, 4, 28, '2021-07-25'), ('Vikas Gupta', 'Finance', 'Bhopal', 65000, 5, 30, '2022-11-05'), ('Anjali Mishra', 'Sales', 'Pune', 50000, 3, 26, '2023-09-14'), ('Karan Mehta', 'IT', 'Mumbai', 100000, 10, 40, '2020-02-10'), ('Sneha Joshi', 'HR', 'Bangalore', 30000, 1, 23, '2026-01-20'), ('Deepak Soni', 'Finance', 'Indore', 80000, 7, 34, '2021-05-16'), ('Riya Thakur', 'Sales', 'Bhopal', 55000, 4, 27, '2024-02-28'), ('Mohit Verma', 'IT', 'Pune', 70000, 6, 31, '2022-12-12'), ('Kavita Rao', 'Finance', 'Mumbai', 40000, 2, 25, '2025-06-08'), ('Arjun Malhotra', 'Sales', 'Bangalore', 60000, 5, 29, '2024-10-01');
+ERROR 1146 (42S02): Table 'company_db.employees' doesn't exist
+mysql> INSERT INTO employees (emp_name, dept, city, salary, experience_year, age, joining_data) VALUES ('Amit Sharma', 'IT', 'Indore', 55000, 3, 25, '2022-06-15'), ('Priya Verma', 'HR', 'Bhopal', 40000, 2, 24, '2023-04-10'), ('Rahul Patel', 'Finance', 'Pune', 75000, 6, 32, '2020-08-20'), ('Neha Singh', 'Sales', 'Mumbai', 35000, 1, 22, '2025-01-12'), ('Rohit Jain', 'IT', 'Bangalore', 90000, 8, 35, '2020-03-18'), ('Pooja Yadav', 'HR', 'Indore', 45000, 4, 28, '2021-07-25'), ('Vikas Gupta', 'Finance', 'Bhopal', 65000, 5, 30, '2022-11-05'), ('Anjali Mishra', 'Sales', 'Pune', 50000, 3, 26, '2023-09-14'), ('Karan Mehta', 'IT', 'Mumbai', 100000, 10, 40, '2020-02-10'), ('Sneha Joshi', 'HR', 'Bangalore', 30000, 1, 23, '2026-01-20'), ('Deepak Soni', 'Finance', 'Indore', 80000, 7, 34, '2021-05-16'), ('Riya Thakur', 'Sales', 'Bhopal', 55000, 4, 27, '2024-02-28'), ('Mohit Verma', 'IT', 'Pune', 70000, 6, 31, '2022-12-12'), ('Kavita Rao', 'Finance', 'Mumbai', 40000, 2, 25, '2025-06-08'), ('Arjun Malhotra', 'Sales', 'Bangalore', 60000, 5, 29, '2024-10-01');
+ERROR 1146 (42S02): Table 'company_db.employees' doesn't exist
+mysql> INSERT INTO emp01 (emp_name, dept, city, salary, experience_year, age, joining_data) VALUES ('Amit Sharma', 'IT', 'Indore', 55000, 3, 25, '2022-06-15'), ('Priya Verma', 'HR', 'Bhopal', 40000, 2, 24, '2023-04-10'), ('Rahul Patel', 'Finance', 'Pune', 75000, 6, 32, '2020-08-20'), ('Neha Singh', 'Sales', 'Mumbai', 35000, 1, 22, '2025-01-12'), ('Rohit Jain', 'IT', 'Bangalore', 90000, 8, 35, '2020-03-18'), ('Pooja Yadav', 'HR', 'Indore', 45000, 4, 28, '2021-07-25'), ('Vikas Gupta', 'Finance', 'Bhopal', 65000, 5, 30, '2022-11-05'), ('Anjali Mishra', 'Sales', 'Pune', 50000, 3, 26, '2023-09-14'), ('Karan Mehta', 'IT', 'Mumbai', 100000, 10, 40, '2020-02-10'), ('Sneha Joshi', 'HR', 'Bangalore', 30000, 1, 23, '2026-01-20'), ('Deepak Soni', 'Finance', 'Indore', 80000, 7, 34, '2021-05-16'), ('Riya Thakur', 'Sales', 'Bhopal', 55000, 4, 27, '2024-02-28'), ('Mohit Verma', 'IT', 'Pune', 70000, 6, 31, '2022-12-12'), ('Kavita Rao', 'Finance', 'Mumbai', 40000, 2, 25, '2025-06-08'), ('Arjun Malhotra', 'Sales', 'Bangalore', 60000, 5, 29, '2024-10-01');
+Query OK, 15 rows affected (0.05 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp01;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|      9 | Karan Mehta    | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+15 rows in set (0.01 sec)
+
+mysql> select * from emp01 where salary > 60000;
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.01 sec)
+
+mysql> select * from emp01 where salary < 50000;
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      2 | Priya Verma | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      4 | Neha Singh  | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      6 | Pooja Yadav | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|     10 | Sneha Joshi | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     14 | Kavita Rao  | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp01 where age > 30;
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp01 where experience_year >= 5;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta    | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept = "IT" or dept = "Finance";
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao  | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept = "IT" or dept = "Finance" or dept = "Sales";
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|      9 | Karan Mehta    | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+12 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept <> 'IT';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from emp01 where not dept = 'IT';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept <> 'IT' or dept<> 'HR';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|      9 | Karan Mehta    | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+15 rows in set (0.00 sec)
+
+mysql> select * from emp01 where city = "indore" or city = 'pune';
++--------+---------------+---------+--------+--------+-----------------+------+--------------+
+| emp_id | emp_name      | dept    | city   | salary | experience_year | age  | joining_data |
++--------+---------------+---------+--------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma   | IT      | Indore |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel   | Finance | Pune   |  75000 |               6 |   32 | 2020-08-20   |
+|      6 | Pooja Yadav   | HR      | Indore |  45000 |               4 |   28 | 2021-07-25   |
+|      8 | Anjali Mishra | Sales   | Pune   |  50000 |               3 |   26 | 2023-09-14   |
+|     11 | Deepak Soni   | Finance | Indore |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma   | IT      | Pune   |  70000 |               6 |   31 | 2022-12-12   |
++--------+---------------+---------+--------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where city not in ("indore","mumbai","bhopal");
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where salary 40000 between 70000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '40000 between 70000' at line 1
+mysql> select * from emp01 where salary between 40000 to 70000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to 70000' at line 1
+mysql> select * from emp01 where salary between 40000 and 70000;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> select * from emp01 where age between 25 and 35;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from emp01 where experience between 3 and 7;
+ERROR 1054 (42S22): Unknown column 'experience' in 'where clause'
+mysql> select * from emp01 where experience_year between 3 and 7;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> select * from emp01 where joining_data between 2022 and 2025;
+Empty set, 2 warnings (0.00 sec)
+
+mysql> select * from emp01 where joining_data between 01-01-2022 and 31-12-2025;
+Empty set, 2 warnings (0.01 sec)
+
+mysql> select * from emp01 where joining_data between '01-01-2022' and '31-12-2025';
+Empty set, 30 warnings (0.01 sec)
+
+mysql> select * from emp01 where joining_data between '2022' and '2025';
+Empty set, 30 warnings (0.00 sec)
+
+mysql> select * from emp01 where joining_data between '2022-01-01' and '2025-12-31';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> select * from emp01 where joining_data > '2022-12-31'';
+    '> ^C
+mysql> select * from emp01 where joining_data > '2022-12-31';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+7 rows in set (0.07 sec)
+
+mysql> select * from emp01 where joining_data < '2022-12-31';
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      6 | Pooja Yadav | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from emp01 where joining_data > '2023-12-31';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|     10 | Sneha Joshi    | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp01 where city = 'indore' and dept = 'it';
++--------+-------------+------+--------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept | city   | salary | experience_year | age  | joining_data |
++--------+-------------+------+--------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT   | Indore |  55000 |               3 |   25 | 2022-06-15   |
++--------+-------------+------+--------+--------+-----------------+------+--------------+
+1 row in set (0.06 sec)
+
+mysql> select * from emp01 where dept = 'it' and salary > 70000;
++--------+-------------+------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept | city      | salary | experience_year | age  | joining_data |
++--------+-------------+------+-----------+--------+-----------------+------+--------------+
+|      5 | Rohit Jain  | IT   | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      9 | Karan Mehta | IT   | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
++--------+-------------+------+-----------+--------+-----------------+------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from emp01 where  experience_year > 4 and (salary between 50000 and 90000);
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where  salary > 60000 and  (dept = "IT" or dept = "finance") ;
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where joining_data between salary > 50000 ('2021-01-01' and '2024-12-31');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '> 50000 ('2021-01-01' and '2024-12-31')' at line 1
+mysql> select * from emp01 where salary > 50000 and joining_data between ('2021-01-01' and '2024-12-31');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from emp01 where  joining_data between ('2021-01-01' and '2024-12-31') and salary > 50000;
+Empty set, 3 warnings (0.06 sec)
+
+mysql> select * from emp01 where  (joining_data between ('2021-01-01' and '2024-12-31')) and salary > 50000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') and salary > 50000' at line 1
+mysql> select * from emp01 where joining_data between ('2021-01-01' and '2024-12-31');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from emp01 where joining_data between '2021-01-01' and '2024-12-31';
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> select * from emp01 where salary > 50000 and (joining_data between '2021-01-01' and '2024-12-31') ;
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where not salary between 40000 and 70000;
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      4 | Neha Singh  | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     10 | Sneha Joshi | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where not in ('it','hr',sales);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'in ('it','hr',sales)' at line 1
+mysql> select * from emp01 where not in dept set('it','hr',sales);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'in dept set('it','hr',sales)' at line 1
+mysql> select * from emp01 where not  dept set('it','hr',sales);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'set('it','hr',sales)' at line 1
+mysql> select * from emp01 where dept <> "it" and dept <> "hr" and dept <> "sales";
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city   | salary | experience_year | age  | joining_data |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune   |  75000 |               6 |   32 | 2020-08-20   |
+|      7 | Vikas Gupta | Finance | Bhopal |  65000 |               5 |   30 | 2022-11-05   |
+|     11 | Deepak Soni | Finance | Indore |  80000 |               7 |   34 | 2021-05-16   |
+|     14 | Kavita Rao  | Finance | Mumbai |  40000 |               2 |   25 | 2025-06-08   |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp01 where not  joining_data between '2022-01-01' and '2025-12-31';
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      6 | Pooja Yadav | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     10 | Sneha Joshi | HR      | Bangalore |  30000 |               1 |   23 | 2026-01-20   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from emp01 where (city = "indore" or city = "pune") and (salary between 45000 and 8000) and (experience_year > 3);
+Empty set (0.00 sec)
+
+mysql> select * from emp01 where (city = "indore" or city = "pune") and (salary between 45000 and 80000) and (experience_year > 3);
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city   | salary | experience_year | age  | joining_data |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel | Finance | Pune   |  75000 |               6 |   32 | 2020-08-20   |
+|      6 | Pooja Yadav | HR      | Indore |  45000 |               4 |   28 | 2021-07-25   |
+|     11 | Deepak Soni | Finance | Indore |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune   |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp01 where not  (joining_data between '2020-01-01') and '2023-12-31' and salary > 60000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') and '2023-12-31' and salary > 60000' at line 1
+mysql> select * from emp01 where not  (joining_data between '2020-01-01' and '2023-12-31') and salary > 60000;
+Empty set (0.04 sec)
+
+mysql> select * from emp01 where not  (joining_data between '2020-01-01' and '2023-12-31') and salary => 60000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=> 60000' at line 1
+mysql> select * from emp01 where not  (joining_data between '2020-01-01' and '2023-12-31') and salary >= 60000;
++--------+----------------+-------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept  | city      | salary | experience_year | age  | joining_data |
++--------+----------------+-------+-----------+--------+-----------------+------+--------------+
+|     15 | Arjun Malhotra | Sales | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+-------+-----------+--------+-----------------+------+--------------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp01 where (city = "indore" or city = "pune" or city = "bangalore") and (salary between 50000 and 90000) and (experience_year >= 4);
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      3 | Rahul Patel    | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain     | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+5 rows in set (0.04 sec)
+
+mysql> select * from emp01 where (city <>"bhopal" or city <> "mumbai" )  and dpet <> "hr " and (joinging_data between '2021-01-01' and '2025-12-31');
+ERROR 1054 (42S22): Unknown column 'dpet' in 'where clause'
+mysql> select * from emp01 where (city <>"bhopal" or city <> "mumbai" )  and dept <> "hr " and (joinging_data between '2021-01-01' and '2025-12-31');
+ERROR 1select * from emp01 where (city <>"bhopal" or city <> "mumbai" )  and dept <> "hr " and (joining_data between '2021-01-01' and '2025-12-31');
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name       | dept    | city      | salary | experience_year | age  | joining_data |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma    | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      2 | Priya Verma    | HR      | Bhopal    |  40000 |               2 |   24 | 2023-04-10   |
+|      4 | Neha Singh     | Sales   | Mumbai    |  35000 |               1 |   22 | 2025-01-12   |
+|      6 | Pooja Yadav    | HR      | Indore    |  45000 |               4 |   28 | 2021-07-25   |
+|      7 | Vikas Gupta    | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      8 | Anjali Mishra  | Sales   | Pune      |  50000 |               3 |   26 | 2023-09-14   |
+|     11 | Deepak Soni    | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     12 | Riya Thakur    | Sales   | Bhopal    |  55000 |               4 |   27 | 2024-02-28   |
+|     13 | Mohit Verma    | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
+|     14 | Kavita Rao     | Finance | Mumbai    |  40000 |               2 |   25 | 2025-06-08   |
+|     15 | Arjun Malhotra | Sales   | Bangalore |  60000 |               5 |   29 | 2024-10-01   |
++--------+----------------+---------+-----------+--------+-----------------+------+--------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept = "it" or dept = "finance" and salary > 60000 and (age between 25 and 35);
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel | Finance | Pune      |  75000 |               6 |   32 | 2020-08-20   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from emp01 where dept = "it" or dept = "finance" and salary > 60000 and (age between 25 and 35) and joining_data > '2021-12-31';.
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT      | Indore    |  55000 |               3 |   25 | 2022-06-15   |
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|      7 | Vikas Gupta | Finance | Bhopal    |  65000 |               5 |   30 | 2022-11-05   |
+|      9 | Karan Mehta | IT      | Mumbai    | 100000 |              10 |   40 | 2020-02-10   |
+|     13 | Mohit Verma | IT      | Pune      |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+5 rows in set (0.00 sec)
+
+    ->
+    -> ^C
+mysql> select * from emp01 where (not salary between 40000 and 75000 ) and experience_year between 2 and 8 and dept <> "sales";
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city      | salary | experience_year | age  | joining_data |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+|      5 | Rohit Jain  | IT      | Bangalore |  90000 |               8 |   35 | 2020-03-18   |
+|     11 | Deepak Soni | Finance | Indore    |  80000 |               7 |   34 | 2021-05-16   |
++--------+-------------+---------+-----------+--------+-----------------+------+--------------+
+2 rows in set (0.04 sec)
+
+mysql> select * from emp01 where ( dept = "hr" or dept = "it" or dept = "finance") and ( city = "indore" or  city = "pune"and salary > 60000 and (age between 25 and 35);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from emp01 where ( dept = "hr" or dept = "it" or dept = "finance") and ( city = "indore" or  city = "pune" ) and (salary between 45000 and 85000) and (joining_data between "2020-01-01" and "2024-12-31");
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+| emp_id | emp_name    | dept    | city   | salary | experience_year | age  | joining_data |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+|      1 | Amit Sharma | IT      | Indore |  55000 |               3 |   25 | 2022-06-15   |
+|      3 | Rahul Patel | Finance | Pune   |  75000 |               6 |   32 | 2020-08-20   |
+|      6 | Pooja Yadav | HR      | Indore |  45000 |               4 |   28 | 2021-07-25   |
+|     11 | Deepak Soni | Finance | Indore |  80000 |               7 |   34 | 2021-05-16   |
+|     13 | Mohit Verma | IT      | Pune   |  70000 |               6 |   31 | 2022-12-12   |
++--------+-------------+---------+--------+--------+-----------------+------+--------------+
+5 rows in set (0.00 sec)

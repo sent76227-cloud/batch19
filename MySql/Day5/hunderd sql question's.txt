@@ -1,0 +1,2131 @@
+============================================================
+          MYSQL SUBQUERY –  ASSIGNMENT
+============================================================
+
+CASE STUDY: EMPLOYEE MANAGEMENT SYSTEM
+
+ABC Technologies wants to develop an Employee Management System.
+The company wants to perform different salary, department and
+employee analysis using MySQL Subqueries.
+
+You are given the following tables and data.
+
+
+============================================================
+TABLE 1: DEPARTMENT
+============================================================
+
+Table Name: department
+
+Structure:
+
+Column Name     Data Type          Description
+------------------------------------------------------------
+dept_id         INT                Department ID
+dept_name       VARCHAR(30)        Department Name
+location        VARCHAR(30)        Department Location
+
+
+Data:
+
+dept_id    dept_name       location
+------------------------------------------------
+1          HR              Indore
+2          IT              Pune
+3          Finance         Mumbai
+4          Sales           Indore
+5          Admin           Delhi
+6          Research        Bangalore
+
+
+============================================================
+TABLE 2: EMPLOYEE
+============================================================
+
+Table Name: employee
+
+Structure:
+
+Column Name     Data Type          Description
+------------------------------------------------------------
+emp_id          INT                Employee ID
+emp_name        VARCHAR(30)        Employee Name
+salary          DECIMAL(10,2)      Employee Salary
+dept_id         INT                Department ID
+
+
+Data:
+
+emp_id    emp_name     salary       dept_id
+------------------------------------------------
+101       Amit         30000        1
+102       Rahul        50000        2
+103       Priya        40000        2
+104       Neha         60000        3
+105       Rohit        35000        3
+106       Sneha        45000        4
+107       Karan        55000        4
+108       Pooja        28000        1
+109       Vijay        70000        2
+110       Ankit        32000        5
+111       Meena        65000        3
+112       Arjun        25000        5
+
+
+NOTE:
+Department 6 currently has no employees.
+
+
+============================================================
+QUESTIONS
+============================================================
+
+
+Q1.
+Display all employees whose salary is greater than the average
+salary of all employees.
+
+
+Q2.
+Display the employee or employees who receive the highest salary
+in the company.
+
+
+Q3.
+Display the employee or employees who receive the lowest salary
+in the company.
+
+
+Q4.
+Display all employees whose salary is greater than the salary
+of Amit.
+
+
+Q5.
+Display all employees whose salary is less than the salary
+of Rahul.
+
+
+Q6.
+Display employees who work in departments located in Indore.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+
+
+Q7.
+Display employees who work in the IT or Finance departments.
+
+Do not directly specify department IDs such as 2,3.
+Obtain the department IDs using a subquery.
+
+
+Q8.
+Display employees who do not work in departments located in
+Indore.
+
+
+Q9.
+Display departments that currently have no employees.
+
+
+Q10.
+Display employees whose salary is greater than the average salary
+of the IT department.
+
+
+Q11.
+Display employees whose salary is greater than the average salary
+of the Finance department.
+
+
+Q12.
+Display employees whose salary is equal to the highest salary
+in the IT department.
+
+
+Q13.
+Display employees whose salary is less than the lowest salary
+in the Sales department.
+
+
+Q14.
+Display employees whose salary is greater than at least one
+employee working in the HR department.
+
+
+Q15.
+Display employees whose salary is greater than every employee
+working in the HR department.
+
+
+Q16.
+Display employees whose salary is less than at least one
+employee working in the IT department.
+
+
+Q17.
+Display employees whose salary is greater than every employee
+working in the Finance department.
+
+
+Q18.
+Display employees whose salary is below the salary of every
+employee working in the IT department.
+
+
+Q19.
+Display employees whose salary is greater than their own
+department's average salary.
+
+
+Q20.
+Display employees whose salary is less than their own
+department's average salary.
+
+
+Q21.
+Display employees whose salary is exactly equal to their own
+department's average salary.
+
+
+Q22.
+Display the employee or employees who receive the highest salary
+in each department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+
+
+Q23.
+Display the employee or employees who receive the lowest salary
+in each department.
+
+
+Q24.
+Display employees who are not the highest-paid employees of
+their respective departments.
+
+
+Q25.
+Display employees who are not the lowest-paid employees of
+their respective departments.
+
+
+Q26.
+Display the second-highest salary in the company.
+
+Do not use LIMIT.
+
+
+Q27.
+Display the employee or employees having the second-highest
+salary.
+
+Do not use LIMIT.
+
+
+Q28.
+Display the third-highest salary in the company.
+
+Do not use LIMIT.
+
+
+Q29.
+Display the employee or employees having the third-highest
+salary.
+
+
+Q30.
+Display all departments for which at least one employee exists.
+
+
+Q31.
+Display all departments for which no employee exists.
+
+
+Q32.
+Display departments where at least one employee earns more
+than 60000.
+
+
+Q33.
+Display departments where no employee earns more than 60000.
+
+
+Q34.
+Display departments where at least one employee earns less
+than 30000.
+
+
+Q35.
+Display departments where no employee earns less than 30000.
+
+
+Q36.
+Display employees who belong to a department that exists in
+the department table.
+
+
+Q37.
+Display employees whose salary is greater than their own
+department's average salary.
+
+Use a correlated subquery.
+
+
+Q38.
+Display employees whose salary is the maximum salary of their
+department.
+
+Use a correlated subquery.
+
+
+Q39.
+Display employees whose salary is the minimum salary of their
+department.
+
+Use a correlated subquery.
+
+
+Q40.
+Display each employee along with the average salary of his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_average_salary
+
+
+Q41.
+Display each employee along with the highest salary in his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_highest_salary
+
+
+Q42.
+Display each employee along with the lowest salary in his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_lowest_salary
+
+
+Q43.
+Display each employee along with the company's overall average
+salary.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+company_average_salary
+
+
+Q44.
+Display each employee along with the difference between his/her
+salary and the company's average salary.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+salary_difference
+
+
+Q45.
+Display each employee along with the name of his/her department.
+
+The department name must be obtained using a subquery.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_name
+
+
+Q46.
+Display departments whose average salary is greater than the
+average salary of the entire company.
+
+
+Q47.
+Display departments whose average salary is less than the
+average salary of the entire company.
+
+
+Q48.
+Display the department having the highest average salary.
+
+
+Q49.
+Display the department having the lowest average salary.
+
+
+Q50.
+Display employees who work in the department having the
+highest average salary.
+
+
+Q51.
+Display employees who work in the department having the
+lowest average salary.
+
+
+Q52.
+Display departments having more employees than the average
+number of employees per department.
+
+
+Q53.
+Display departments where every employee earns more than 30000.
+
+
+Q54.
+Display departments where at least one employee earns more
+than 50000 and at least one employee earns less than 35000.
+
+
+Q55.
+Display departments where every employee earns less than 70000.
+
+
+Q56.
+Display employees whose salary is greater than the average of
+all department average salaries.
+
+
+Q57.
+Display the department whose maximum employee salary is the
+highest among all departments.
+
+
+Q58.
+Display the department whose minimum employee salary is the
+lowest among all departments.
+
+
+Q59.
+Display employees whose salary is greater than the maximum
+salary of the HR department.
+
+
+Q60.
+Display employees whose salary is less than the minimum salary
+of the Finance department.
+
+
+Q61.
+Display employees whose salary is greater than every employee
+in HR but less than the salary of at least one employee in IT.
+
+
+Q62.
+Display employees whose salary is greater than at least one
+employee in Finance but less than every employee in IT.
+
+
+Q63.
+Display employees who work in departments where the department's
+average salary is greater than 40000.
+
+
+Q64.
+Display departments where the average salary is greater than
+40000 and at least one employee earns more than 60000.
+
+
+Q65.
+Display employees whose salary is greater than their department
+average salary but less than the company's overall average salary.
+
+
+Q66.
+Display employees whose salary is less than their department
+average salary but greater than the company's overall average
+salary.
+
+
+Q67.
+Display the highest-paid employee from each department without
+using GROUP BY to directly select the employee.
+
+
+Q68.
+Display the second-highest salary employee from each department.
+
+
+Q69.
+Display departments that have at least two employees.
+
+
+Q70.
+Display employees working in departments that have more employees
+than the HR department.
+
+
+Q71.
+Display employees working in departments that have fewer employees
+than the IT department.
+
+
+Q72.
+Display the department(s) having the same average salary as the
+Finance department.
+
+
+Q73.
+Display employees whose salary is equal to the highest salary
+of any department other than their own department.
+
+
+Q74.
+Display employees whose salary is greater than the average salary
+of every department.
+
+
+Q75.
+Display employees whose salary is greater than the average salary
+of at least one department.
+
+
+Q76.
+Display the employee whose salary is closest to the company's
+average salary.
+
+
+Q77.
+Display the department whose average salary is closest to the
+company's overall average salary.
+
+
+Q78.
+Display employees who are earning more than the average salary
+of all employees but are not the highest-paid employee.
+
+
+Q79.
+Display employees who earn more than the average salary of their
+department and whose department has at least two employees.
+
+
+Q80.
+Find employees who satisfy ALL of the following conditions:
+
+1. Salary is greater than the company average salary.
+2. Salary is greater than their department average salary.
+3. Their department has at least two employees.
+4. They are not the highest-paid employee in the company.
+
+
+============================================================
+CHALLENGE QUESTIONS
+============================================================
+
+
+Q81.
+Find the department having the second-highest average salary.
+
+
+Q82.
+Find the employee working in the department having the
+second-highest average salary.
+
+
+Q83.
+Find the second-highest salary employee from every department.
+
+
+Q84.
+Find the department having the second-highest maximum salary.
+
+
+Q85.
+Find employees whose salary is greater than the average salary
+of the department having the second-highest average salary.
+
+
+Q86.
+Find the employee(s) whose salary is closest to the highest
+salary in the company without being the highest-paid employee.
+
+
+Q87.
+Find departments where the difference between the highest and
+lowest salary is greater than 30000.
+
+
+Q88.
+Find employees whose salary is above their department average
+and whose salary difference from the department average is
+greater than 10000.
+
+
+Q89.
+Find the department(s) where the highest-paid employee earns
+more than the highest-paid employee of the HR department.
+
+
+Q90.
+Find employees who earn more than every employee in HR,
+Finance, and Sales.
+
+
+============================================================
+FINAL INTERVIEW CHALLENGE
+============================================================
+
+
+Q91.
+Without using:
+
+JOIN
+LIMIT
+WINDOW FUNCTIONS
+
+Find the employee having the third-highest distinct salary.
+
+
+Q92.
+Without using LIMIT or Window Functions, find the employee
+having the second-highest salary in each department.
+
+
+Q93.
+Find the department(s) in which every employee earns more than
+the company's average salary.
+
+
+Q94.
+Find the department(s) in which at least one employee earns more
+than the company's average salary and at least one employee earns
+less than the company's average salary.
+
+
+Q95.
+Find employees whose salary satisfies all the following:
+
+1. Greater than their department average.
+2. Greater than the company average.
+3. Less than the highest salary in the company.
+
+
+Q96.
+Find the department having the highest average salary and then
+display all employees belonging to that department along with
+their salary.
+
+
+Q97.
+Find the department having the lowest average salary and then
+display all employees belonging to that department.
+
+
+Q98.
+Find the department with the highest number of employees and
+display all employees belonging to that department.
+
+
+Q99.
+Find the department with the lowest number of employees,
+excluding departments having zero employees, and display its
+employees.
+
+
+Q100.
+Find employees who satisfy ALL of the following conditions:
+
+1. Salary is above their department average.
+2. Salary is above the company average.
+3. Employee is not the highest-paid employee of the department.
+4. Employee works in a department having at least 2 employees.
+
+Display:
+
+emp_id
+emp_name
+salary
+dept_id
+
+
+============================================================
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| exam                |
+| foreinkey           |
+| hospital_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+12 rows in set (0.06 sec)
+
+mysql> create database emp_managment_system;
+Query OK, 1 row affected (0.10 sec)
+
+mysql> use emp_managment_system;
+Database changed
+mysql> create table department(dept_id int primary key,dept_name varchar(30),name varchar(30),location varchar(30));
+Query OK, 0 rows affected (0.18 sec)
+
+mysql> create table employee(emp_id int primary key,emp_name varchar(30),salary decimal(10,2),dept_id int);
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> desc department;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(30) | YES  |     | NULL    |       |
+| name      | varchar(30) | YES  |     | NULL    |       |
+| location  | varchar(30) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.07 sec)
+
+mysql> desc employee;
++----------+---------------+------+-----+---------+-------+
+| Field    | Type          | Null | Key | Default | Extra |
++----------+---------------+------+-----+---------+-------+
+| emp_id   | int           | NO   | PRI | NULL    |       |
+| emp_name | varchar(30)   | YES  |     | NULL    |       |
+| salary   | decimal(10,2) | YES  |     | NULL    |       |
+| dept_id  | int           | YES  |     | NULL    |       |
++----------+---------------+------+-----+---------+-------+
+4 rows in set (0.06 sec)
+
+mysql> INSERT INTO department (dept_id, dept_name, location) VALUES (1,'HR','Indore'),(2,'IT','Pune'),(3,'Finance','Mumbai'),(4,'Sales','Indore'),(5,'Admin','Delhi'),(6,'Research','Bangalore');
+Query OK, 6 rows affected (0.06 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employee (emp_id, emp_name, salary, dept_id) VALUES (101,'Amit',30000,1),(102,'Rahul',50000,2),(103,'Priya',40000,2),(104,'Neha',60000,3),(105,'Rohit',35000,3),(106,'Sneha',45000,4),(107,'Karan',55000,4),(108,'Pooja',28000,1),(109,'Vijay',70000,2),(110,'Ankit',32000,5),(111,'Meena',65000,3),(112,'Arjun',25000,5);
+Query OK, 12 rows affected (0.02 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++---------+-----------+------+-----------+
+| dept_id | dept_name | name | location  |
++---------+-----------+------+-----------+
+|       1 | HR        | NULL | Indore    |
+|       2 | IT        | NULL | Pune      |
+|       3 | Finance   | NULL | Mumbai    |
+|       4 | Sales     | NULL | Indore    |
+|       5 | Admin     | NULL | Delhi     |
+|       6 | Research  | NULL | Bangalore |
++---------+-----------+------+-----------+
+6 rows in set (0.01 sec)
+
+mysql> select * from employee;
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.00 sec)
+
+mysql> alter department delete coloum name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'department delete coloum name' at line 1
+mysql> alter table department drop coloum name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'name' at line 1
+mysql> alter table department drop column name;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       1 | HR        | Indore    |
+|       2 | IT        | Pune      |
+|       3 | Finance   | Mumbai    |
+|       4 | Sales     | Indore    |
+|       5 | Admin     | Delhi     |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> select  avg(salary) from department;
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+mysql> select  avg(salary) from employee;
++--------------+
+| avg(salary)  |
++--------------+
+| 44583.333333 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> select * from employee where salary > (select  avg(salary) from employee);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.01 sec)
+
+mysql> select name, max(salary) from employee;
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select emp_name, max(salary) from employee;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'emp_managment_system.employee.emp_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select  max(salary) from employee;
++-------------+
+| max(salary) |
++-------------+
+|    70000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary == select  max(salary) from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '== select  max(salary) from employee' at line 1
+mysql> select * from employee where salary == select  max(salary) from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '== select  max(salary) from employee' at line 1
+mysql> select * from employee where salary = select  max(salary) from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select  max(salary) from employee' at line 1
+mysql> select * from employee where salary = 70000.00;
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary = select max(salary) from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select max(salary) from employee' at line 1
+mysql> select * from employee where salary = (select max(salary) from employee);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> select * from employee where salary = (select min(salary) from employee);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary = (select salary from employee where name = "amit");
+ERROR 1054 (42S22): Unknown column 'name' in 'where clause'
+mysql> select * from employee where salary = (select salary from employee where emp_name = "amit");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary > (select salary from employee where emp_name = "amit");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+9 rows in set (0.00 sec)
+
+mysql> select * from employee where salary <. (select salary from employee where emp_name = "rahul");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '. (select salary from employee where emp_name = "rahul")' at line 1
+mysql> select * from employee where salary < (select salary from employee where emp_name = "rahul");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+7 rows in set (0.00 sec)
+
+mysql> select * from department where location = "indore";
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       4 | Sales     | Indore   |
++---------+-----------+----------+
+2 rows in set (0.01 sec)
+
+mysql> select * from employee where dept_id = ( select depat_id from department where location = "indore")
+    -> ;
+ERROR 1054 (42S22): Unknown column 'depat_id' in 'field list'
+mysql> select * from employee where dept_id = ( select dept_id from department where location = "indore");
+ERROR 1242 (21000): Subquery returns more than 1 row
+mysql> select * from employee where dept_id in ( select dept_id from department where location = "indore");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
++--------+----------+----------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from department where dept_name in("it","hr");
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       2 | IT        | Pune     |
++---------+-----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where dept_id in (select * from department where dept_name in("it","hr"));
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select * from employee where dept_id in (select * from department where dept_name =  "it" or dept_name = "hr");
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select * from employee where dept_id in (select dept_id from department where dept_name =  "it" or dept_name = "hr");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+5 rows in set (0.01 sec)
+
+mysql> select * from employee where dept_id in (select dept_id from department where dept_name =  "it" or dept_name = "finance");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee where dept_id in (select dept_id from department where location <> "inodre");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.00 sec)
+
+mysql> select dept_id from department where location <> "inodre");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select dept_id from department where location <> "indore");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select dept_id from department where location <> "indore";
++---------+
+| dept_id |
++---------+
+|       2 |
+|       3 |
+|       5 |
+|       6 |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employee where dept_id in (select dept_id from department where location <> "indore");
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+8 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id not in (select dept_id from employee);
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+1 row in set (0.01 sec)
+
+mysql> select * from employee where salary > (select avg(salary) from employ e where dept_id = (select dept_id from department where dept_name = "it"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    104 | Neha     | 60000.00 |       3 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+4 rows in set (0.01 sec)
+
+mysql> select * from employee where salary > (select avg(salary) from employee where dept_id = (select dept_id from department where dept_name = "finance"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    104 | Neha     | 60000.00 |       3 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employee where salary = (select max(salary) from employee where dept_id = (select dept_id from department where dept_name = "it"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary < (select min(salary) from employee where dept_id = (select dept_id from department where dept_name = "sales"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee where salary > (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
+ERROR 1242 (21000): Subquery returns more than 1 row
+mysql> select * from employee where salary in (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    108 | Pooja    | 28000.00 |       1 |
++--------+----------+----------+---------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where salary in (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    108 | Pooja    | 28000.00 |       1 |
++--------+----------+----------+---------+
+2 rows in set (0.00 sec)
+
+mysql> select salary from employee where dept_id = (select dept_id from department where dept_name = "hr")
+    -> ;
++----------+
+| salary   |
++----------+
+| 30000.00 |
+| 28000.00 |
++----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where salary any (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'any (select salary from employee where dept_id = (select dept_id from department' at line 1
+mysql> select * from employee where salary >any (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select * from employee where salary >all (select salary from employee where dept_id = (select dept_id from department where dept_name = "hr"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+9 rows in set (0.00 sec)
+
+mysql> select * from employee where salary <any (select salary from employee where dept_id = (select dept_id from department where dept_name = "it"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+11 rows in set (0.00 sec)
+
+mysql> select * from employee where salary >all(select salary from employee where dept_id = (select dept_id from department where dept_name = "finance"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary <all(select salary from employee where dept_id = (select dept_id from department where dept_name = "it"));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select dept_id,avg(salary) from employee group by dept_id;
++---------+--------------+
+| dept_id | avg(salary)  |
++---------+--------------+
+|       1 | 29000.000000 |
+|       2 | 53333.333333 |
+|       3 | 53333.333333 |
+|       4 | 50000.000000 |
+|       5 | 28500.000000 |
++---------+--------------+
+5 rows in set (0.01 sec)
+
+mysql> select avg(salary) from employee group by dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> select dept_id,avg(salary) from employee group by dept_id;
++---------+--------------+
+| dept_id | avg(salary)  |
++---------+--------------+
+|       1 | 29000.000000 |
+|       2 | 53333.333333 |
+|       3 | 53333.333333 |
+|       4 | 50000.000000 |
+|       5 | 28500.000000 |
++---------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from employee e where (select avg(salary) from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.01 sec)
+
+mysql> select * from employee e where salary >  (select avg(salary) from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    104 | Neha     | 60000.00 |       3 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee e where salary <  (select avg(salary) from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee e where salary =  (select avg(salary) from employee where dept_id = e.dept_id);
+Empty set (0.00 sec)
+
+mysql> select * from employee e where salary =  (select max(salary) from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from employee e where salary = (select min(salary) from employee where e.dept_id = dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from employee e where salary <>  (select max(salary) from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+7 rows in set (0.00 sec)
+
+mysql> select * from employee e where salary <> (select min(salary) from employee where e.dept_id = dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+7 rows in set (0.00 sec)
+
+mysql> select max(salary) from employee;
++-------------+
+| max(salary) |
++-------------+
+|    70000.00 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> select max(salary) from employee offset 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1' at line 1
+mysql> select salary from employee order by salary desc offset 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'offset 1' at line 1
+mysql> select salary from employee order by salary desc offset(1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'offset(1)' at line 1
+mysql> select salary from employee order by salary desc ofset(1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ofset(1)' at line 1
+mysql> select salary from employee order by salary desc ;
++----------+
+| salary   |
++----------+
+| 70000.00 |
+| 65000.00 |
+| 60000.00 |
+| 55000.00 |
+| 50000.00 |
+| 45000.00 |
+| 40000.00 |
+| 35000.00 |
+| 32000.00 |
+| 30000.00 |
+| 28000.00 |
+| 25000.00 |
++----------+
+12 rows in set (0.00 sec)
+
+mysql> select max(salary) from employee where salary <(select max(salary) from employee) ;
++-------------+
+| max(salary) |
++-------------+
+|    65000.00 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> select max(salary) from employee where salary < (select max(salary) from employee) ;
++-------------+
+| max(salary) |
++-------------+
+|    65000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary =  (select max(salary) from employee where salary < (select max(salary) from employee) );
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+1 row in set (0.01 sec)
+
+mysql> select max(salary) where salary < (select max(salary) from employee where salary < (select max(salary) from employee)) ;
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+mysql> select max(salary) from employee where salary < (select max(salary) from employee where salary < (select max(salary) from employee)) ;
++-------------+
+| max(salary) |
++-------------+
+|    60000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee where salary = (select max(salary) from employee where salary < (select max(salary) from employee where salary < (select max(salary) from employee))) ;
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    104 | Neha     | 60000.00 |       3 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from department where dept_id in (select dept_id from employee )
+    -> ;
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       4 | Sales     | Indore   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id not in (select dept_id from employee );
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select * from department where dept_id in (select dept_id from employee where salary > 60000 );
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
++---------+-----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id in (select dept_id from employee where salary < 60000 );
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       4 | Sales     | Indore   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id not in (select dept_id from employee where salary > 60000 );
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       1 | HR        | Indore    |
+|       4 | Sales     | Indore    |
+|       5 | Admin     | Delhi     |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id  in (select dept_id from employee where salary <30000 );
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from department where dept_id not in (select dept_id from employee where salary <30000 );
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       2 | IT        | Pune      |
+|       3 | Finance   | Mumbai    |
+|       4 | Sales     | Indore    |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employee where dept_id in (select dept_id from department);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.00 sec)
+
+mysql> select * from employee  e where salary > (select avg(salary) from employee where e.dept_id = dept_id);.
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    104 | Neha     | 60000.00 |       3 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.' at line 1
+mysql> select * from employee  e where salary = (select max(salary) from employee where e.dept_id = dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    107 | Karan    | 55000.00 |       4 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from employee  e where salary = (select min(salary) from employee where e.dept_id = dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select emp_id,emp
+    -> ^C
+mysql> select * from employee e join department d on e.dept_id =d.dept_id;
++--------+----------+----------+---------+---------+-----------+----------+
+| emp_id | emp_name | salary   | dept_id | dept_id | dept_name | location |
++--------+----------+----------+---------+---------+-----------+----------+
+|    101 | Amit     | 30000.00 |       1 |       1 | HR        | Indore   |
+|    102 | Rahul    | 50000.00 |       2 |       2 | IT        | Pune     |
+|    103 | Priya    | 40000.00 |       2 |       2 | IT        | Pune     |
+|    104 | Neha     | 60000.00 |       3 |       3 | Finance   | Mumbai   |
+|    105 | Rohit    | 35000.00 |       3 |       3 | Finance   | Mumbai   |
+|    106 | Sneha    | 45000.00 |       4 |       4 | Sales     | Indore   |
+|    107 | Karan    | 55000.00 |       4 |       4 | Sales     | Indore   |
+|    108 | Pooja    | 28000.00 |       1 |       1 | HR        | Indore   |
+|    109 | Vijay    | 70000.00 |       2 |       2 | IT        | Pune     |
+|    110 | Ankit    | 32000.00 |       5 |       5 | Admin     | Delhi    |
+|    111 | Meena    | 65000.00 |       3 |       3 | Finance   | Mumbai   |
+|    112 | Arjun    | 25000.00 |       5 |       5 | Admin     | Delhi    |
++--------+----------+----------+---------+---------+-----------+----------+
+12 rows in set (0.01 sec)
+
+mysql> select e.emp_id,e.emp_name ,avg from employee e where  e.dept_id = dept_id^X and avg=(select * from employee em where salary = (select avg(salary) from department where em.dept_id  = dept_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ' and avg=(select * from employee em where salary = (select avg(salary) from dep' at line 1
+mysql> select * from employee em where salary = (select avg(salary) from employee where em.dept_id  = dept_id)
+    -> ;
+Empty set (0.06 sec)
+
+mysql> select * from employee em (select avg(salary) from employee where em.dept_id  = dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(select avg(salary) from employee where em.dept_id  = dept_id)' at line 1
+mysql> select * from employee em (select avg(salary) from employee where em.dept_id  = dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(select avg(salary) from employee where em.dept_id  = dept_id)' at line 1
+mysql>
+mysql>
+mysql>
+mysql> select e.emp_id,e.emp_name,select avg(salary) from employee where dept_id = e.dept ) as depart_avg_salary from employee e;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee where dept_id = e.dept ) as depart_avg_salary f' at line 1
+mysql> select e.emp_id,e.emp_name,select avg(salary) from employee where dept_id = e.dept_id ) as depart_avg_salary from employee e;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee where dept_id = e.dept_id ) as depart_avg_salar' at line 1
+mysql> select e.emp_id,e.emp_name,select avg(salary) from employee where dept_id = e.dept_id  as depart_avg_salary from employee e;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee where dept_id = e.dept_id  as depart_avg_salary' at line 1
+mysql> select e.emp_id,e.emp_name,(select avg(salary) from employee where dept_id = e.dept_id)  as depart_avg_salary from employee e;
++--------+----------+-------------------+
+| emp_id | emp_name | depart_avg_salary |
++--------+----------+-------------------+
+|    101 | Amit     |      29000.000000 |
+|    102 | Rahul    |      53333.333333 |
+|    103 | Priya    |      53333.333333 |
+|    104 | Neha     |      53333.333333 |
+|    105 | Rohit    |      53333.333333 |
+|    106 | Sneha    |      50000.000000 |
+|    107 | Karan    |      50000.000000 |
+|    108 | Pooja    |      29000.000000 |
+|    109 | Vijay    |      53333.333333 |
+|    110 | Ankit    |      28500.000000 |
+|    111 | Meena    |      53333.333333 |
+|    112 | Arjun    |      28500.000000 |
++--------+----------+-------------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_it,(select max(salary) from employee where dept_id = e.dept_id)as department_higehst_salary from employee e;
+ERROR 1054 (42S22): Unknown column 'e.dept_it' in 'field list'
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select max(salary) from employee where dept_id = e.dept_id)as department_higehst_salary from employee e;
++--------+----------+----------+---------+---------------------------+
+| emp_id | emp_name | salary   | dept_id | department_higehst_salary |
++--------+----------+----------+---------+---------------------------+
+|    101 | Amit     | 30000.00 |       1 |                  30000.00 |
+|    102 | Rahul    | 50000.00 |       2 |                  70000.00 |
+|    103 | Priya    | 40000.00 |       2 |                  70000.00 |
+|    104 | Neha     | 60000.00 |       3 |                  65000.00 |
+|    105 | Rohit    | 35000.00 |       3 |                  65000.00 |
+|    106 | Sneha    | 45000.00 |       4 |                  55000.00 |
+|    107 | Karan    | 55000.00 |       4 |                  55000.00 |
+|    108 | Pooja    | 28000.00 |       1 |                  30000.00 |
+|    109 | Vijay    | 70000.00 |       2 |                  70000.00 |
+|    110 | Ankit    | 32000.00 |       5 |                  32000.00 |
+|    111 | Meena    | 65000.00 |       3 |                  65000.00 |
+|    112 | Arjun    | 25000.00 |       5 |                  32000.00 |
++--------+----------+----------+---------+---------------------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,
+    -> (select min(salary) from employee where dept_id = e.dept_id) as department_lowest_salary from employee e;
++--------+----------+----------+---------+--------------------------+
+| emp_id | emp_name | salary   | dept_id | department_lowest_salary |
++--------+----------+----------+---------+--------------------------+
+|    101 | Amit     | 30000.00 |       1 |                 28000.00 |
+|    102 | Rahul    | 50000.00 |       2 |                 40000.00 |
+|    103 | Priya    | 40000.00 |       2 |                 40000.00 |
+|    104 | Neha     | 60000.00 |       3 |                 35000.00 |
+|    105 | Rohit    | 35000.00 |       3 |                 35000.00 |
+|    106 | Sneha    | 45000.00 |       4 |                 45000.00 |
+|    107 | Karan    | 55000.00 |       4 |                 45000.00 |
+|    108 | Pooja    | 28000.00 |       1 |                 28000.00 |
+|    109 | Vijay    | 70000.00 |       2 |                 40000.00 |
+|    110 | Ankit    | 32000.00 |       5 |                 25000.00 |
+|    111 | Meena    | 65000.00 |       3 |                 35000.00 |
+|    112 | Arjun    | 25000.00 |       5 |                 25000.00 |
++--------+----------+----------+---------+--------------------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select avg(salary) from employee where dept_id = e.dept_id)as company_avg_salary from employee e;
++--------+----------+----------+---------+--------------------+
+| emp_id | emp_name | salary   | dept_id | company_avg_salary |
++--------+----------+----------+---------+--------------------+
+|    101 | Amit     | 30000.00 |       1 |       29000.000000 |
+|    102 | Rahul    | 50000.00 |       2 |       53333.333333 |
+|    103 | Priya    | 40000.00 |       2 |       53333.333333 |
+|    104 | Neha     | 60000.00 |       3 |       53333.333333 |
+|    105 | Rohit    | 35000.00 |       3 |       53333.333333 |
+|    106 | Sneha    | 45000.00 |       4 |       50000.000000 |
+|    107 | Karan    | 55000.00 |       4 |       50000.000000 |
+|    108 | Pooja    | 28000.00 |       1 |       29000.000000 |
+|    109 | Vijay    | 70000.00 |       2 |       53333.333333 |
+|    110 | Ankit    | 32000.00 |       5 |       28500.000000 |
+|    111 | Meena    | 65000.00 |       3 |       53333.333333 |
+|    112 | Arjun    | 25000.00 |       5 |       28500.000000 |
++--------+----------+----------+---------+--------------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select avg(salary) from employee )as company_avg_salary from employee e;
++--------+----------+----------+---------+--------------------+
+| emp_id | emp_name | salary   | dept_id | company_avg_salary |
++--------+----------+----------+---------+--------------------+
+|    101 | Amit     | 30000.00 |       1 |       44583.333333 |
+|    102 | Rahul    | 50000.00 |       2 |       44583.333333 |
+|    103 | Priya    | 40000.00 |       2 |       44583.333333 |
+|    104 | Neha     | 60000.00 |       3 |       44583.333333 |
+|    105 | Rohit    | 35000.00 |       3 |       44583.333333 |
+|    106 | Sneha    | 45000.00 |       4 |       44583.333333 |
+|    107 | Karan    | 55000.00 |       4 |       44583.333333 |
+|    108 | Pooja    | 28000.00 |       1 |       44583.333333 |
+|    109 | Vijay    | 70000.00 |       2 |       44583.333333 |
+|    110 | Ankit    | 32000.00 |       5 |       44583.333333 |
+|    111 | Meena    | 65000.00 |       3 |       44583.333333 |
+|    112 | Arjun    | 25000.00 |       5 |       44583.333333 |
++--------+----------+----------+---------+--------------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,(e.salary - (select avg(salary) from employee ) ) as salary_diff    from employee e;
++--------+----------+----------+---------------+
+| emp_id | emp_name | salary   | salary_diff   |
++--------+----------+----------+---------------+
+|    101 | Amit     | 30000.00 | -14583.333333 |
+|    102 | Rahul    | 50000.00 |   5416.666667 |
+|    103 | Priya    | 40000.00 |  -4583.333333 |
+|    104 | Neha     | 60000.00 |  15416.666667 |
+|    105 | Rohit    | 35000.00 |  -9583.333333 |
+|    106 | Sneha    | 45000.00 |    416.666667 |
+|    107 | Karan    | 55000.00 |  10416.666667 |
+|    108 | Pooja    | 28000.00 | -16583.333333 |
+|    109 | Vijay    | 70000.00 |  25416.666667 |
+|    110 | Ankit    | 32000.00 | -12583.333333 |
+|    111 | Meena    | 65000.00 |  20416.666667 |
+|    112 | Arjun    | 25000.00 | -19583.333333 |
++--------+----------+----------+---------------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select dept_name from department where dept_id = e.dept_id) as dept_name from employee e;
++--------+----------+----------+---------+-----------+
+| emp_id | emp_name | salary   | dept_id | dept_name |
++--------+----------+----------+---------+-----------+
+|    101 | Amit     | 30000.00 |       1 | HR        |
+|    102 | Rahul    | 50000.00 |       2 | IT        |
+|    103 | Priya    | 40000.00 |       2 | IT        |
+|    104 | Neha     | 60000.00 |       3 | Finance   |
+|    105 | Rohit    | 35000.00 |       3 | Finance   |
+|    106 | Sneha    | 45000.00 |       4 | Sales     |
+|    107 | Karan    | 55000.00 |       4 | Sales     |
+|    108 | Pooja    | 28000.00 |       1 | HR        |
+|    109 | Vijay    | 70000.00 |       2 | IT        |
+|    110 | Ankit    | 32000.00 |       5 | Admin     |
+|    111 | Meena    | 65000.00 |       3 | Finance   |
+|    112 | Arjun    | 25000.00 |       5 | Admin     |
++--------+----------+----------+---------+-----------+
+12 rows in set (0.06 sec)
+
+mysql> select avg(salary) from employee;
++--------------+
+| avg(salary)  |
++--------------+
+| 44583.333333 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(salary) from employee e where dept_id = e.dept_id;
++--------------+
+| avg(salary)  |
++--------------+
+| 44583.333333 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee e where( select avg(salary) from employee  where dept_id = e.dept_id );
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.00 sec)
+
+mysql> select e.emp_name , (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e;
++----------+--------------+
+| emp_name | avg          |
++----------+--------------+
+| Amit     | 29000.000000 |
+| Rahul    | 53333.333333 |
+| Priya    | 53333.333333 |
+| Neha     | 53333.333333 |
+| Rohit    | 53333.333333 |
+| Sneha    | 50000.000000 |
+| Karan    | 50000.000000 |
+| Pooja    | 29000.000000 |
+| Vijay    | 53333.333333 |
+| Ankit    | 28500.000000 |
+| Meena    | 53333.333333 |
+| Arjun    | 28500.000000 |
++----------+--------------+
+12 rows in set (0.00 sec)
+
+mysql> select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e;
++--------------+
+| avg          |
++--------------+
+| 29000.000000 |
+| 53333.333333 |
+| 53333.333333 |
+| 53333.333333 |
+| 53333.333333 |
+| 50000.000000 |
+| 50000.000000 |
+| 29000.000000 |
+| 53333.333333 |
+| 28500.000000 |
+| 53333.333333 |
+| 28500.000000 |
++--------------+
+12 rows in set (0.00 sec)
+
+mysql> select * from department where (select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e) > select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e > select avg(salary) from employee e where dept_id = e.dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg fro' at line 1
+mysql> mysql> select * from department where (select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e) > select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e > select avg(salary) from employee e where de
+    ->
+    -> ^C
+mysql> select * from department where (select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e) > (select  (select avg(salary) from employee  where dept_id = e.dept_id) as avg from employee e > select avg(salary) from employee e where dept_id = e.dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '> select avg(salary) from employee e where dept_id = e.dept_id)' at line 1
+mysql> SELECT *
+    -> FROM department d
+    -> WHERE
+    ->     (SELECT AVG(salary)
+    ->      FROM employee e
+    ->      WHERE e.dept_id = d.dept_id)
+    ->     >
+    ->     (SELECT AVG(salary)
+    ->      FROM employee);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       4 | Sales     | Indore   |
++---------+-----------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select * from department where (select avg(salary) from employee e where dept_id = e.dept_id) > (select avg(salary)from employee);
+Empty set (0.00 sec)
+
+mysql> select * from department d where (select avg(salary) from employee e where d.dept_id = e.dept_id) > (select avg(salary)from employee);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       4 | Sales     | Indore   |
++---------+-----------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select avg(salary) from employee e where d.dept_id = e.dept_id
+    -> ;
+ERROR 1054 (42S22): Unknown column 'd.dept_id' in 'where clause'
+mysql> select avg(salary) from employee e where d.dept_id = e.dept_id
+    -> ^C
+mysql> select * from department d where (select avg(salary) from employee e where d.dept_id = e.dept_id) < (select avg(salary)from employee);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+2 rows in set (0.06 sec)
+
+mysql> select dept_name,(select avg(salary) as avg from employee e where e.dept_id = d.dept_id order by avg desc limit 1 ) from department d;
++-----------+----------------------------------------------------------------------------------------------------+
+| dept_name | (select avg(salary) as avg from employee e where e.dept_id = d.dept_id order by avg desc limit 1 ) |
++-----------+----------------------------------------------------------------------------------------------------+
+| HR        |                                                                                       29000.000000 |
+| IT        |                                                                                       53333.333333 |
+| Finance   |                                                                                       53333.333333 |
+| Sales     |                                                                                       50000.000000 |
+| Admin     |                                                                                       28500.000000 |
+| Research  |                                                                                               NULL |
++-----------+----------------------------------------------------------------------------------------------------+
+6 rows in set (0.01 sec)
+
+mysql> select dept_name,(select avg(salary) as avg from employee e where e.dept_id = d.dept_id order by avg desc limit 1 )  as avv_higest from department d;
++-----------+--------------+
+| dept_name | avv_higest   |
++-----------+--------------+
+| HR        | 29000.000000 |
+| IT        | 53333.333333 |
+| Finance   | 53333.333333 |
+| Sales     | 50000.000000 |
+| Admin     | 28500.000000 |
+| Research  |         NULL |
++-----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select dept_name,(select avg(salary) as avg from employee order by avg desc  )  as avv_higest from department d;
++-----------+--------------+
+| dept_name | avv_higest   |
++-----------+--------------+
+| HR        | 44583.333333 |
+| IT        | 44583.333333 |
+| Finance   | 44583.333333 |
+| Sales     | 44583.333333 |
+| Admin     | 44583.333333 |
+| Research  | 44583.333333 |
++-----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select dept_name from department where (select avg(salary) as avg from employee order by avg desc );
++-----------+
+| dept_name |
++-----------+
+| HR        |
+| IT        |
+| Finance   |
+| Sales     |
+| Admin     |
+| Research  |
++-----------+
+6 rows in set (0.00 sec)
+
+mysql> select d.dept_name,max(select avg(salary) as avg from employee) as maximum from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) as avg from employee) as maximum from department d' at line 1
+mysql> select d.dept_name,max(select avg(salary)  from employee) as maximum from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary)  from employee) as maximum from department d' at line 1
+mysql> select avg(salary) from employee;
++--------------+
+| avg(salary)  |
++--------------+
+| 44583.333333 |
++--------------+
+1 row in set (0.07 sec)
+
+mysql> select d.dept_name,max(select avg(salary)  from employee e where d.dept_id = e.dept_id) as maximum from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary)  from employee e where d.dept_id = e.dept_id) as maximum from' at line 1
+mysql> select d.dept_name,max(select avg(salary)  from employee e where d.dept_id = e.dept_id) as maximum from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary)  from employee e where d.dept_id = e.dept_id) as maximum from' at line 1
+mysql> select * from employee e where (select avg(salary)  from employee where dept_id = e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.03 sec)
+
+mysql> select avg(salary)  from employee where dept_id = e.dept_id;
+ERROR 1054 (42S22): Unknown column 'e.dept_id' in 'where clause'
+mysql> select avg(salary)  from employee e where dept_id = e.dept_id;
++--------------+
+| avg(salary)  |
++--------------+
+| 44583.333333 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee e where dept_id = (select avg(salary)  from employee where dept_id = e.dept_id);
+Empty set (0.00 sec)
+
+mysql> select * from employee e where e.dept_id = (select avg(salary)  from employee where dept_id = e.dept_id);
+Empty set (0.06 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department;
+ERROR 1054 (42S22): Unknown column 'd.dept_id' in 'field list'
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d;
++---------+-----------+--------------+
+| dept_id | dept_name | avg          |
++---------+-----------+--------------+
+|       1 | HR        | 29000.000000 |
+|       2 | IT        | 53333.333333 |
+|       3 | Finance   | 53333.333333 |
+|       4 | Sales     | 50000.000000 |
+|       5 | Admin     | 28500.000000 |
+|       6 | Research  |         NULL |
++---------+-----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d order by avg desc;
++---------+-----------+--------------+
+| dept_id | dept_name | avg          |
++---------+-----------+--------------+
+|       2 | IT        | 53333.333333 |
+|       3 | Finance   | 53333.333333 |
+|       4 | Sales     | 50000.000000 |
+|       1 | HR        | 29000.000000 |
+|       5 | Admin     | 28500.000000 |
+|       6 | Research  |         NULL |
++---------+-----------+--------------+
+6 rows in set (0.02 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e wh re e.dept_id = d.dept_id)as avg from department d order by avg desc limit ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d order by avg desc limit 1;
++---------+-----------+--------------+
+| dept_id | dept_name | avg          |
++---------+-----------+--------------+
+|       2 | IT        | 53333.333333 |
++---------+-----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT d.dept_id, d.dept_name,
+    ->        (SELECT AVG(salary)
+    ->         FROM employee e
+    ->         WHERE e.dept_id = d.dept_id) AS avg_salary
+    -> FROM department d
+    -> WHERE
+    ->        (SELECT AVG(salary)
+    ->         FROM employee e
+    ->         WHERE e.dept_id = d.dept_id)
+    ->        =
+    ->        (SELECT AVG(salary)
+    ->         FROM employee
+    ->         GROUP BY dept_id
+    ->         ORDER BY AVG(salary) DESC
+    ->         LIMIT 1);
++---------+-----------+--------------+
+| dept_id | dept_name | avg_salary   |
++---------+-----------+--------------+
+|       2 | IT        | 53333.333333 |
+|       3 | Finance   | 53333.333333 |
++---------+-----------+--------------+
+2 rows in set (0.02 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d where (select avg(e.salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'limit1)' at line 1
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d where (select avg(e.salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1);
++---------+-----------+--------------+
+| dept_id | dept_name | avg          |
++---------+-----------+--------------+
+|       5 | Admin     | 28500.000000 |
++---------+-----------+--------------+
+1 row in set (0.01 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d where (select avg(e.salary) from employee e ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id from employee e where (select (select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d order by avg desc limit 1 );
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
+|    112 | Arjun    | 25000.00 |       5 |
++--------+----------+----------+---------+
+12 rows in set (0.07 sec)
+
+mysql> select d.dept_id,d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d order by avg desc limit 1;
++---------+-----------+--------------+
+| dept_id | dept_name | avg          |
++---------+-----------+--------------+
+|       2 | IT        | 53333.333333 |
++---------+-----------+--------------+
+1 row in set (0.01 sec)
+
+mysql> (select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'as avg from department d' at line 1
+mysql> select avg(e.salary) from employee e where e.dept_id = d.dept_id)as avg from department d;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')as avg from department d' at line 1
+mysql> select (select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d;
++--------------+
+| avg          |
++--------------+
+| 29000.000000 |
+| 53333.333333 |
+| 53333.333333 |
+| 50000.000000 |
+| 28500.000000 |
+|         NULL |
++--------------+
+6 rows in set (0.00 sec)
+
+mysql> select (select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d order by avg;
++--------------+
+| avg          |
++--------------+
+|         NULL |
+| 28500.000000 |
+| 29000.000000 |
+| 50000.000000 |
+| 53333.333333 |
+| 53333.333333 |
++--------------+
+6 rows in set (0.00 sec)
+
+mysql> select (select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d order by avg desc;
++--------------+
+| avg          |
++--------------+
+| 53333.333333 |
+| 53333.333333 |
+| 50000.000000 |
+| 29000.000000 |
+| 28500.000000 |
+|         NULL |
++--------------+
+6 rows in set (0.00 sec)
+
+mysql> select d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d order by avg desc;
++-----------+--------------+
+| dept_name | avg          |
++-----------+--------------+
+| IT        | 53333.333333 |
+| Finance   | 53333.333333 |
+| Sales     | 50000.000000 |
+| HR        | 29000.000000 |
+| Admin     | 28500.000000 |
+| Research  |         NULL |
++-----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d where () = select avg(salary) from employee group by dept_id order by avg(salary) limit ^C
+mysql> select d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d order by avg desc;
++-----------+--------------+
+| dept_name | avg          |
++-----------+--------------+
+| IT        | 53333.333333 |
+| Finance   | 53333.333333 |
+| Sales     | 50000.000000 |
+| HR        | 29000.000000 |
+| Admin     | 28500.000000 |
+| Research  |         NULL |
++-----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(e.salary) from employee e where e.dept_id = d.dept_id) = select avg(salary) from employee group by dept_id order by avg(salary) limit 1
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee group by dept_id order by avg(salary) limit 1' at line 1
+mysql> select d.dept_name,(select avg(e.salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(e.salary) from employee e where e.dept_id = d.dept_id) = select avg(salary) from employee group by dept_id order by avg(salary) limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee group by dept_id order by avg(salary) limit 1' at line 1
+mysql> select d.dept_name,(select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = select avg(salary) from employee group by dept_id order by avg(salary) limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee group by dept_id order by avg(salary) limit 1' at line 1
+mysql> select d.dept_name,(select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = select avg(salary) from employee group by dept_id order by avg(salary) limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select avg(salary) from employee group by dept_id order by avg(salary) limit 1' at line 1
+mysql> select d.dept_name,(select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1);
++-----------+--------------+
+| dept_name | avg          |
++-----------+--------------+
+| Admin     | 28500.000000 |
++-----------+--------------+
+1 row in set (0.01 sec)
+
+mysql> select * from employee where dept_id in (select d.dept_name,(select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1));
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select * from employee where dept_id in (select (select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1));
+Empty set (0.08 sec)
+
+mysql> select * from employee where salary in (select (select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1));
+Empty set (0.00 sec)
+
+mysql> select * from employee where salary = (select (select avg(salary) from employee e where e.dept_id = d.dept_id) as avg from department d where (select avg(salary) from employee e where e.dept_id = d.dept_id) = (select avg(salary) from employee group by dept_id order by avg(salary) limit 1));
+Empty set (0.01 sec)
+
+mysql> SELECT * FROM employee WHERE dept_id IN (SELECT d.dept_id FROM department d WHERE (SELECT AVG(salary) FROM employee e WHERE e.dept_id = d.dept_id) = (SELECT AVG(salary) FROM employee GROUP BY dept_id ORDER BY AVG(salary) DESC LIMIT 1));
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.02 sec)
+
+mysql>

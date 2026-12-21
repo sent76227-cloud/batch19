@@ -1,0 +1,470 @@
+Assignment 1:
+ Understanding INNER JOIN
+Problem Statement:
+Consider the following tables:
+Employees
+emp_id emp_name dept_id
+1 Alice 101
+2 Bob 102
+3 Charlie 103
+4 David 101
+Departments
+dept_id  dept_name
+101      HR
+102     IT
+104     Finance
+
+Tasks:
+
+Write a query to display employees and their corresponding department names using INNER JOIN.
+Modify the query to display only employees who belong to the "HR" department.
+
+Assignment 2: LEFT JOIN Practice
+
+Using the same Employees and Departments tables, answer the following:
+Tasks:
+Write a query using LEFT JOIN to display all employees and their department names, including employees with no department.
+Modify the query to count how many employees are without a department.
+
+
+
+Assignment 3: RIGHT JOIN Practice
+Problem Statement:
+Consider the same tables.
+Tasks:
+Write a query using RIGHT JOIN to display all departments and their employees, including departments with no employees.
+
+
+Find the names of departments that have no employees assigned.
+
+
+Assignment 4: FULL OUTER JOIN Simulation
+Problem Statement:
+Since MySQL does not support FULL OUTER JOIN directly, use a combination of LEFT JOIN and RIGHT JOIN to display all employees and departments, ensuring that unmatched records are also included.
+
+===========================================================Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| exam                |
+| foreinkey           |
+| hospital_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+12 rows in set (0.25 sec)
+
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| account              |
+| course5              |
+| emp01                |
+| emp02                |
+| emp03                |
+| emp04                |
+| emp05                |
+| emp06                |
+| emp07                |
+| emp11                |
+| emp12                |
+| emp13                |
+| emp14                |
+| emp_card             |
+| employee             |
+| gymmembers           |
+| orders               |
+| patients             |
+| products             |
+| sales                |
+| staff_update         |
+| student              |
+| student5             |
+| student_course       |
++----------------------+
+24 rows in set (0.04 sec)
+
+mysql> create table emp15(id int, emp_name varchar(50),dept_id int);
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> create table depart15(dep_id int primary key,dept_name varchar(50));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> alter table emp15 modify column id int primary key;
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc emp15;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| id       | int         | NO   | PRI | NULL    |       |
+| emp_name | varchar(50) | YES  |     | NULL    |       |
+| dept_id  | int         | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> INSERT INTO emp15 (id, emp_name, dept_id) VALUES (1,'Alice',101),(2,'Bob',102),(3,'Charlie',103),(4,'David',101);
+Query OK, 4 rows affected (0.03 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> desc depart15;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dep_id    | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.02 sec)
+
+mysql> INSERT INTO depart15 (dep_id, dept_name) VALUES (101,'HR'),(102,'IT'),(104,'Finance');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from depart15;
++--------+-----------+
+| dep_id | dept_name |
++--------+-----------+
+|    101 | HR        |
+|    102 | IT        |
+|    104 | Finance   |
++--------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp15;
++----+----------+---------+
+| id | emp_name | dept_id |
++----+----------+---------+
+|  1 | Alice    |     101 |
+|  2 | Bob      |     102 |
+|  3 | Charlie  |     103 |
+|  4 | David    |     101 |
++----+----------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select e.emp_name ,d.dept_name from emp15 as e join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| David    | HR        |
++----------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select e.emp_name ,d.dept_name from emp15 as e join depart15 as d on d.dep_id = e.dept_id where d.dept_name = "hr";
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| David    | HR        |
++----------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> select e.emp_name ,d.dept_name from emp15 as e left join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | NULL      |
+| David    | HR        |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select count(dept_name is null) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id ;
++--------------------------+
+| count(dept_name is null) |
++--------------------------+
+|                        4 |
++--------------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id where depat_name is null ;
+ERROR 1054 (42S22): Unknown column 'depat_name' in 'where clause'
+mysql> select e.emp_name ,d.dept_name,count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null  ;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'company_db.e.emp_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select e.emp_name ,d.dept_name from emp15 as e left join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | NULL      |
+| David    | HR        |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
++----------+
+| count(*) |
++----------+
+|        1 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select e.emp_name,count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'company_db.e.emp_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select e.emp_name ,d.dept_name,d.dept_id from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
+ERROR 1054 (42S22): Unknown column 'd.dept_id' in 'field list'
+mysql> select e.emp_name ,d.dept_name,e.dept_id from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+---------+
+| emp_name | dept_name | dept_id |
++----------+-----------+---------+
+| David    | HR        |     101 |
+| Alice    | HR        |     101 |
+| Bob      | IT        |     102 |
+| NULL     | Finance   |    NULL |
++----------+-----------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select e.emp_name ,d.dept_name from depart15 as d right join emp15 as e on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | NULL      |
+| David    | HR        |
++----------+-----------+
+4 rows in set (0.01 sec)
+
+mysql> select d.dept_name from depart15 as d right join emp15 as e on d.dep_id <> e.dept_id;
++-----------+
+| dept_name |
++-----------+
+| Finance   |
+| IT        |
+| Finance   |
+| HR        |
+| Finance   |
+| IT        |
+| HR        |
+| Finance   |
+| IT        |
++-----------+
+9 rows in set (0.01 sec)
+
+mysql> select d.dept_name from depart15 as d  join emp15 as e on d.dep_id <> e.dept_id;
++-----------+
+| dept_name |
++-----------+
+| Finance   |
+| IT        |
+| Finance   |
+| HR        |
+| Finance   |
+| IT        |
+| HR        |
+| Finance   |
+| IT        |
++-----------+
+9 rows in set (0.00 sec)
+
+mysql> select d.dept_name from depart15 as d right join emp15 as e on d.dep_id <> e.dept_id;
++-----------+
+| dept_name |
++-----------+
+| Finance   |
+| IT        |
+| Finance   |
+| HR        |
+| Finance   |
+| IT        |
+| HR        |
+| Finance   |
+| IT        |
++-----------+
+9 rows in set (0.01 sec)
+
+mysql> select count(*) from emp15 as e right join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
+Empty set (0.00 sec)
+
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
+Empty set (0.01 sec)
+
+mysql> SELECT d.dept_name FROM emp15 AS e RIGHT JOIN depart15 AS d ON d.dep_id = e.dept_id WHERE d.dept_name IS NULL;
+Empty set (0.00 sec)
+
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id and d.dept_name is null;
++-----------+
+| dept_name |
++-----------+
+| HR        |
+| IT        |
+| Finance   |
++-----------+
+3 rows in set (0.00 sec)
+
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id and  on d.dept_name is null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'on d.dept_name is null' at line 1
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id where d.dept_name is null;
+Empty set (0.00 sec)
+
+mysql> select*from emp15;
++----+----------+---------+
+| id | emp_name | dept_id |
++----+----------+---------+
+|  1 | Alice    |     101 |
+|  2 | Bob      |     102 |
+|  3 | Charlie  |     103 |
+|  4 | David    |     101 |
++----+----------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from dept;
+ERROR 1146 (42S02): Table 'company_db.dept' doesn't exist
+mysql> select * from dept15;
+ERROR 1146 (42S02): Table 'company_db.dept15' doesn't exist
+mysql> select * from depart15;
++--------+-----------+
+| dep_id | dept_name |
++--------+-----------+
+|    101 | HR        |
+|    102 | IT        |
+|    104 | Finance   |
++--------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id where e.emp_name is null;
++-----------+
+| dept_name |
++-----------+
+| Finance   |
++-----------+
+1 row in set (0.01 sec)
+
+mysql> select * from depart15 unioun select * from emp15;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from emp15' at line 1
+mysql> select * from depart15 uninoun select * from emp15;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from emp15' at line 1
+mysql> select * from depart15 unioun select * from emp15;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from emp15' at line 1
+mysql> select * from depart15 union select * from emp15;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql> select * from depart15 union select * from emp15;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> select e.emp_name from emp15 as e union select d.dept_name from depart15 as d;
++----------+
+| emp_name |
++----------+
+| Alice    |
+| Bob      |
+| Charlie  |
+| David    |
+| HR       |
+| IT       |
+| Finance  |
++----------+
+7 rows in set (0.02 sec)
+
+mysql> select e.empme from emp15 as e union select d.dept_name from depart15 as d;
+ERROR 1054 (42S22): Unknown column 'e.empme' in 'field list'
+mysql> select e.emp_name,count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'company_db.e.emp_name'; this is incompatible with sql_mode=only_full_group_by
+ERROR:
+No query specified
+
+mysql> select e.emp_name,count(*) from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'company_db.e.emp_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select e.emp_name from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
++----------+
+| emp_name |
++----------+
+| Alice    |
+| Bob      |
+| Charlie  |
+| David    |
+| HR       |
+| IT       |
+| Finance  |
++----------+
+7 rows in set (0.06 sec)
+
+mysql> select e.emp_name,d.dept from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select d.dept_name,e.emp_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
+ERROR 1054 (42S22): Unknown column 'd.dept' in 'field list'
+mysql> select e.emp_name,d.dept_name from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select d.dept_name,e.emp_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | NULL      |
+| David    | HR        |
+| HR       | David     |
+| HR       | Alice     |
+| IT       | Bob       |
+| Finance  | NULL      |
++----------+-----------+
+8 rows in set (0.06 sec)
+
+mysql> select e.emp_name,d.dept_name from emp15 as e left join depart15 as d on d.dep_id = e.dept_id union select e.emp_name, d.dept_name from emp15 as e right join depart15 as d on d.dep_id = e.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | NULL      |
+| David    | HR        |
+| NULL     | Finance   |
++----------+-----------+
+5 rows in set (0.00 sec)
+=====================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,294 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+</head>
+<body bgcolor="pink">
+
+    <form>
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <table cellpadding="2" cellspacing="0">
+
+                <tr>
+                    <td width="140">
+                        <label for="name">Full Name:</label>
+                    </td>
+                    <td>
+                        <input type="text" id="name" name="name"
+                               placeholder="Enter your full name">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email:</label></td>
+                    <td>
+                        <input type="email" id="email" name="email"
+                               placeholder="example@gmail.com">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="password">Password:</label></td>
+                    <td>
+                        <input type="password" id="password"
+                               name="password">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="dob">Date of Birth:</label></td>
+                    <td>
+                        <input type="date" id="dob" name="dob">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Gender:</td>
+                    <td>
+                        <input type="radio" name="gender"
+                               id="male" value="Male">
+                        <label for="male">Male</label>
+
+                        <input type="radio" name="gender"
+                               id="female" value="Female">
+                        <label for="female">Female</label>
+
+                        <input type="radio" name="gender"
+                               id="other" value="Other">
+                        <label for="other">Other</label>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="phone">Phone Number:</label></td>
+                    <td>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="+91 9876543210">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="photo">Profile Photo:</label></td>
+                    <td>
+                        <input type="file" id="photo" name="photo"
+                               accept="image/*">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="age">Age:</label></td>
+                    <td>
+                        <input type="number" id="age" name="age"
+                               min="18" max="100" value="18">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="website">Website:</label></td>
+                    <td>
+                        <input type="url" id="website" name="website"
+                               placeholder="https://example.com">
+                    </td>
+                </tr>
+
+            </table>
+        </fieldset>
+    </form>
+    <br>
+       
+    <form>
+       <fieldset>
+        <legend>Address Details</legend>
+        <table cellpadding="2"cellspacing="0">
+            <tr>
+                <td width="140"><label>Address:</label></td>  
+                <td><textarea placeholder="Enter your Address"></textarea></td>
+            </tr>
+            <br>
+            <tr>
+                <td>
+                    <label>Country:</label>
+                </td>
+                <td>
+                    <select name="Country">
+                        <option value="India">India</option>
+                        <option value="USA">USA</option>
+                        <option value="China">China</option>
+                        <option value="UK">Uk</option>
+                        <option value="Brazil">Brazil</option>
+                    
+                    </select>
+                </td>
+            </tr><br>
+            <tr>
+                <td>
+                    <label>Country:</label>
+                </td>
+                <td>
+                    <select name="State">
+                        <option value="MP">MP</option>
+                        <option value="UP">UP</option>
+                        <option value="AP">AP</option>
+                        <option value="JK">JK</option>
+                        <option value="HP">HP</option>
+                    
+                    </select>
+                </td>
+            </tr><br>
+            <tr>
+                <td>
+                    <label>City:</label>
+                </td>
+                <td>
+                    <select name="City">
+                        <option value="Indore">Indore</option>
+                        <option value="Ujjain">Ujjain</option>
+                        <option value="Chhenai">Chhenai</option>
+                        <option value="Utrakhand">Utrakhand</option>
+                        <option value="Bhopal">Bhopal</option>
+                    
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label>Pin Code:</label>
+                </td>
+                <td>
+                    <input type="number" placeholder="Enter Pin Code">
+                </td>
+            </tr>
+                </table>
+       </fieldset>
+    </form>
+    <br>
+
+    <form>
+        <fieldset>
+            <legend>Course Selection</legend>
+            <table>
+                <tr>
+                    <td>
+                        <label>Select Your Preffered Course :</label>
+                    </td>
+                    <td>
+                        <input type="checkbox" value="HTML">HTML
+                        <input type="checkbox" value="CSS">CSS
+                        <input type="checkbox" value="JavaScript">JavaScript
+                        <input type="checkbox" value="Java">Java
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                       <label>Select Your Fav Subject:</label>
+                    </td>
+                    <td>
+                        <select name="select Subject---" > 
+                        <option value="HTML">HTML</option> 
+                        <option value="CSS">CSS</option>
+                        <option value="Maths">Maths</option>
+                        <option value="Bio">Biology</option>
+                        <option value="Science">Science</option> 
+                        </select>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+    <br>
+
+    <form action="">
+        <fieldset>
+            <legend>Additional Information</legend>
+            <table>
+                <tr>
+                    <td><label>Preffered TIme:</label></td>
+                    <td><input type="time">time</td>
+                </tr>
+
+                <tr>
+                    <td><label>Color Choice:</label></td>
+                    <td><input type="color"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Upload Resume:</label></td>
+                    <td><input type="file"></td>
+                </tr>
+
+            </table>
+        </fieldset>
+    </form>
+    <br>
+
+    <h2>Educational Details</h2>
+    <table>
+        <tr>
+        <th width="150">S.no</th>
+        <th width="150">Institue Name</th>
+        <th width="150">Degree</th>
+        <th width="150">Year</th>
+        <th width="150">Percentage</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>ABC school</td>
+            <td>10th</td>
+            <td>2019</td>
+            <td>92%</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>XYZ School</td>
+            <td>12th</td>
+            <td>2021</td>
+            <td>88%</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>ABC University</td>
+            <td>B.Tech</td>
+            <td>2025</td>
+            <td>85%</td>
+        </tr>
+
+    </table>
+    <br>
+
+    <h2>Hobbies</h2>
+    <ul>
+        <li>Reading</li>
+        <li>Coading</li>
+        <li>Playing Games</li>
+        <li>Travelling</li>
+    </ul>
+
+    <h2>Instructions</h2>
+    <ol>
+        <li>Fill all the blanks</li>
+        <li>Upload a recent photo</li>
+        <li>Submit the Form</li>
+    </ol>
+
+        <th><tr><label>Progress</label></tr></th>
+        <tr><progress value="70" max="100"></progress></tr>
+        <br>    
+        <br>
+        <tr><label>Skills Meter</label></tr>
+        <tr><meter value="7" low="0.1" high=".9" optimum="0.88" max="10"></meter></tr><br><br>
+    
+        <br>
+        <table>
+        <tr><th><label>Sample Image</label></th></tr>
+        <tr><td><img src="https://imgs.search.brave.com/jfeZzuloq7xsyBuuAWmzj0uus8aahung4pw5TVaHsgw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTA5/NDYyOTk2NC9waG90/by9sYWtlLWluJUMy/JUEwemVsZW5jaS1z/cHJpbmdzLXVwcGVy/JUMyJUEwY2Fybmlv/bGEtc2xvdmVuaWEu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PXFRVUl2bnAwRVdB/SWFGR3VzbmJXUmda/ZC1xQVpsQWs1bDBp/Ti1JRHpnVms9" alt="" width="200" height="200"></td></tr>
+        </table>
+    <input type="submit" >
+    <input type="reset" >
+</body>
+</html>

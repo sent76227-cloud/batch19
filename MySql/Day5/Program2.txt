@@ -1,0 +1,83 @@
+QNO 2:-
+
+A hospital wants to store patient records and their assigned doctors. If a doctor leaves, all related patient records should be deleted.
+
+Tasks:
+Create a Doctors table:
+
+DoctorID (PRIMARY KEY, AUTO_INCREMENT)
+DoctorName (NOT NULL)
+Specialization (NOT NULL, UNIQUE)
+Create a Patients table:
+
+PatientID (PRIMARY KEY, AUTO_INCREMENT)
+PatientName (NOT NULL)
+DoctorID (FOREIGN KEY)
+Insert sample data (at least 3 doctors and 5 patients).
+
+Delete a doctor and check if related patients are removed automatically.
+
+Update a patient’s doctor to a new doctor.
+============================================================================
+mysql> create table doctors (doctorid int primary key auto_increment, doctorname varchar(50), specialization varchar(50) unique);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table patients (patientid int primary key auto_increment, patientname varchar(50), doctorid int , constraint fk_doctor foreign key(doctorid) references doctors(doctorid) on delete cascade);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into doctors (doctorname,specialization) values ('Dr. Rahul','Cardiologist'),('Dr. Amit','Neurologist'),('Dr. Priya','Dentist');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> insert into patients (patientname,doctorid) values ('Vijay',1),('Aman',1),('Rohit',2),('Neha',3),('Pooja',2);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from doctors;
++----------+------------+----------------+
+| doctorid | doctorname | specialization |
++----------+------------+----------------+
+|        1 | Dr. Rahul  | Cardiologist   |
+|        2 | Dr. Amit   | Neurologist    |
+|        3 | Dr. Priya  | Dentist        |
++----------+------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from patients;
++-----------+-------------+----------+
+| patientid | patientname | doctorid |
++-----------+-------------+----------+
+|         1 | Vijay       |        1 |
+|         2 | Aman        |        1 |
+|         3 | Rohit       |        2 |
+|         4 | Neha        |        3 |
+|         5 | Pooja       |        2 |
++-----------+-------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> delete from doctors where doctorid=1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from patients;
++-----------+-------------+----------+
+| patientid | patientname | doctorid |
++-----------+-------------+----------+
+|         3 | Rohit       |        2 |
+|         4 | Neha        |        3 |
+|         5 | Pooja       |        2 |
++-----------+-------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> update patients set doctorid=3 where patientid=3;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from patients where patientid=3;
++-----------+-------------+----------+
+| patientid | patientname | doctorid |
++-----------+-------------+----------+
+|         3 | Rohit       |        3 |
++-----------+-------------+----------+
+1 row in set (0.01 sec)
+
+mysql>

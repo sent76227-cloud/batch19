@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a class="logo" href="index.html"><img src="amazon_logo.png" alt="Amazon"></a>
+            <a class="location" href="shop.html"><small>Deliver to</small><strong>India</strong></a>
+            <form class="search" action="shop.html"><input type="search" name="q" placeholder="Search products"><button type="submit">Search</button></form>
+            <a class="nav-link" href="signin.html"><small>Hello, sign in</small><strong>Account</strong></a>
+            <a class="nav-link" href="orders.html"><small>Returns</small><strong>&amp; Orders</strong></a>
+            <a class="nav-link cart-link" href="cart.html">Cart</a>
+        </div>
+        <nav class="categories">
+            <a href="index.html">Home</a><a href="shop.html">Today's Deals</a><a href="shop.html">Electronics</a>
+            <a href="shop.html">Home</a><a href="shop.html">Fashion</a><a href="shop.html">Customer Service</a>
+        </nav>
+    </header>
+    <main class="page-content cart-layout">
+        <section class="white-panel cart-items">
+            <h1>Shopping Cart</h1>
+            <p class="muted">Price</p>
+            <article class="cart-item">
+                <img src="box4_image.jpg" alt="Wireless headphones">
+                <div>
+                    <h2>Wireless headphones</h2>
+                    <p class="in-stock">In stock</p>
+                    <label for="cart-quantity">Quantity:</label>
+                    <select id="cart-quantity"><option>1</option><option>2</option><option>3</option></select>
+                    <a class="text-link" href="shop.html">Delete</a>
+                </div>
+                <strong>₹2,499</strong>
+            </article>
+            <p class="cart-subtotal">Subtotal (1 item): <strong>₹2,499</strong></p>
+        </section>
+        <aside class="white-panel order-summary">
+            <h2>Subtotal (1 item): ₹2,499</h2>
+            <p>Delivery: FREE</p>
+            <a class="button yellow" href="checkout.html">Proceed to checkout</a>
+        </aside>
+    </main>
+    <footer>
+        <a class="back-top" href="#">Back to top</a>
+        <div class="footer-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="orders.html">Your orders</a><a href="signin.html">Your account</a></div>
+        <p class="copyright">Practice storefront made with HTML and CSS.</p>
+    </footer>
+</body>
+</html>

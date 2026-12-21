@@ -1,0 +1,163 @@
+1.
+Create a table named Students with the following columns:
+
+StudentID (INT, Primary Key)
+Name (VARCHAR(50), NOT NULL)
+Age (INT, should be between 18 and 25)
+Marks (DECIMAL(5,2), should be between 0 and 100)
+Insert the following records and observe what happens:
+
+(101, 'Alice', 20, 85.5)
+(102, 'Bob', 17, 90.0) (This should fail due to Age constraint)
+(103, 'Charlie', 22, 105.0) (This should fail due to Marks constraint)
+(104, 'David', 24, 75.0)
+
+2.
+
+Create a table Patients with:
+
+PatientID (INT, Primary Key)
+PatientName (VARCHAR(50), NOT NULL)
+Age (INT, should be between 1 and 100)
+AdmissionStatus (VARCHAR(15), should be 'Admitted' or 'Discharged', DEFAULT 'Admitted')
+TreatmentCost (DECIMAL(10,2), should be at least 1000)
+Insert records and check constraints:
+
+(201, 'Michael', 25, 'Admitted', 5000)
+(202, 'Linda', 105, 'Admitted', 8000) (Should fail due to Age constraint)
+(203, 'David', 40, DEFAULT, 1200) (Should insert 'Admitted' as default)
+(204, 'Sarah', 30, 'Discharged', 700) (Should fail due to TreatmentCost constraint)
+
+3.
+Create a table GymMembers with:
+
+MemberID (INT, Primary Key)
+MemberName (VARCHAR(50), NOT NULL)
+MembershipType (VARCHAR(15), should be 'Basic', 'Premium', or 'VIP', DEFAULT 'Basic')
+MonthlyFee (DECIMAL(6,2), should be at least 500)
+Insert records and check constraints:
+
+(501, 'John', 'Premium', 1200)
+(502, 'Emma', 'Gold', 800) (Should fail due to MembershipType constraint)
+(503, 'Daniel', DEFAULT, 700) (Should insert 'Basic' as default)
+(504, 'Sophia', 'VIP', 300) (Should fail due to MonthlyFee constraint)
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show tables;
+ERROR 1046 (3D000): No database selected
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+9 rows in set (0.13 sec)
+
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| account              |
+| emp01                |
+| emp02                |
+| emp03                |
+| emp04                |
+| emp05                |
+| emp06                |
+| emp07                |
+| emp11                |
+| employee             |
+| orders               |
+| products             |
+| staff_update         |
++----------------------+
+13 rows in set (0.02 sec)
+
+mysql> create table student(studentid int primary key ,name varchar(50) not null,age int ,marks decimal(5,2),check((age between 18 and 25) and (marks between 0 and 100));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table student(studentid int primary key ,name varchar(50) not null,age int ,marks decimal(5,2),check((age between 18 and 25) and (marks between 0 and 100)));
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> desc student;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| studentid | int          | NO   | PRI | NULL    |       |
+| name      | varchar(50)  | NO   |     | NULL    |       |
+| age       | int          | YES  |     | NULL    |       |
+| marks     | decimal(5,2) | YES  |     | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> INSERT INTO student (studentid, name, age, marks)
+    -> VALUES (101, 'Alice', 20, 85.jdk;la5);jjkj
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'jdk' at line 2
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'la5)' at line 1
+    -> ^C
+mysql> ^C
+mysql> INSERT INTO student VALUES (101, 'Alice', 20, 85.5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO student VALUES (102, 'Bob', 17, 90.0);
+ERROR 3819 (HY000): Check constraint 'student_chk_1' is violated.
+mysql> INSERT INTO student VALUES (103, 'Charlie', 22, 105.0);
+ERROR 3819 (HY000): Check constraint 'student_chk_1' is violated.
+mysql> INSERT INTO student VALUES (104, 'David', 24, 75.0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE Patients (PatientID INT PRIMARY KEY, PatientName VARCHAR(50) NOT NULL, Age INT CHECK (Age BETWEEN 1 AND 100), AdmissionStatus VARCHAR(15) DEFAULT 'Admitted' CHECK (AdmissionStatus IN ('Admitted', 'Discharged')), TreatmentCost DECIMAL(10,2) CHECK (TreatmentCost >= 1000));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Patients VALUES (201, 'Michael', 25, 'Admitted', 5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql> INSERT INTO Patients VALUES (204, 'Sarah', 30, 'Discharged', 700);
+ERROR 3819 (HY000): Check constraint 'patients_chk_3' is violated.
+mysql> CREATE TABLE GymMembers (MemberID INT PRIMARY KEY, MemberName VARCHAR(50) NOT NULL, MembershipType VARCHAR(15) DEFAULT 'Basic' CHECK (MembershipType IN ('Basic', 'Premium', 'VIP')), MonthlyFee DECIMAL(6,2) CHECK
+    -> ^C
+mysql> CREATE TABLE GymMembers (MemberID INT PRIMARY KEY, MemberName VARCHAR(50) NOT NULL, MembershipType VARCHAR(15) DEFAULT 'Basic' CHECK (MembershipType IN ('Basic', 'Premium', 'VIP')), MonthlyFee DECIMAL(6,2) CHECK (MonthlyFee >= 500));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO GymMembers VALUES (501, 'John', 'Premium', 1200);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO GymMembers VALUES (502, 'Emma', 'Gold', 800);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_1' is violated.
+mysql> INSERT INTO GymMembers VALUES (503, 'Daniel', DEFAULT, 700);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO GymMembers VALUES (504, 'Sophia', 'VIP', 300);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_2' is violated.

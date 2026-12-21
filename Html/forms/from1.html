@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center> <h2>Student Registration Form Using Table In Html</h2></center>
+    <form>
+        <center style="background-color: rgb(245, 123, 123);">
+        <table cellpadding="9" cellspacing="3">
+            <tr >
+                <td><label>First Name:</label></td>
+                <td><input type="text" placeholder="Enter Name"  pattern=".[a-zA-Z]{1,50}" title="Max 50 Char Allowed" size="20" required></td>
+            </tr>
+           
+            <tr>
+                <td><label>Last Name:</label></td>
+                <td><input type="text" placeholder="Enter Last Name"  pattern=".[a-zA-Z]{1,50}" title="Max 50 Char Allowed" size="20" required></td>
+                
+            </tr>
+
+            <tr>
+                <td><label>Email ID:</label></td>
+                <td><input type="text" placeholder="example@gmail.com" size="20" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Mobile Number :</label></td>
+                <td><input type="text" pattern='[0-9]{10}' placeholder="9993XXXXXXX" size="20" required></td>
+            </tr>
+            <tr>
+                <td><label>Gender:</label></td>
+                <td>
+                    <input type="radio" value="Male" name="gender">Male
+                    <input type="radio" value="Female" name="gender">female
+                </td>
+            </tr>
+
+            <tr>
+            <td><label>Date of Birth(DOB)</label></td>
+            <td>
+              <select name="day">
+                <option value="" disabled selected>Day:</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <!-- Continue up to 31 -->
+              </select>
+
+              <!-- Month -->
+              <select name="month">
+                <option value="" disabled selected>Month:</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+
+              <!-- Year -->
+              <select name="year">
+                <option value="" disabled selected>Year:</option>
+                <option value="2000">2000</option>
+                <option value="2001">2001</option>
+                <option value="2002">2002</option>
+                <option value="2003">2003</option>
+                <option value="2004">2004</option>
+                <option value="2005">2005</option>
+                <option value="2006">2006</option>
+                <option value="2007">2007</option>
+                <option value="2008">2008</option>
+              </select>
+            </td>
+          </tr>
+
+            <tr>
+                <td><label>Address:</label></td>
+
+                <td><textarea name="address" rows="7" cols="40" id="">Address</textarea></td>   
+            </tr>
+            <br><br>
+             <tr>
+                <td><label>City:</label></td>
+                <td><input type="text" placeholder="Enter City" pattern=[a-zA-z]{50} size="20" required></td>
+            </tr>
+          
+             <tr>
+                <td><label>Pin Code:</label></td>
+                <td><input type="text" placeholder="Enter Pin Code" pattern=[0-9]{6}  size="20" required>
+                </td>
+            </tr>
+        
+             <tr>
+                <td><label>State:</label></td>
+                <td><input type="text" placeholder="Enter State" pattern=[a-zA-Z]{50} size="20" required></td>
+            </tr>
+           
+             <tr>
+                <td><label>Country:</label></td>
+                <td><input type="text" placeholder="Enter Country" pattern=[a-zA-Z]{50}  size="20" required></td>
+            </tr>
+
+            <tr>
+              <td><label for="hobbies">Hobbies</label></td>
+              <td>
+                <input type="checkbox" />Drawing <input type="checkbox" />Singing
+                <input type="checkbox" />Dancing
+                <input type="checkbox" />Sketching
+                <br />
+                <input type="checkbox" />Other
+                <input type="Ex - Teaching" size="40" />
+              </td>
+            </tr>
+
+       
+            <tr>
+                <td><label>Qulalification:</label></td>
+
+                <td><input type="checkbox" >High School(10th)
+                <br>
+                <input type="checkbox" >Higher School(12th)
+                <br>
+                <input type="checkbox">Graduation(bachelors)
+                <br>
+                <input type="checkbox">Post Graduation(Masters)
+                <br>
+                <input type="checkbox">phd</td>
+            </tr>
+      
+            <tr>
+                <td><label>Courses Applied For:</label></td>
+
+                <td><input type="radio" name="g">BCA
+                <br>
+                <input type="radio" name="g">B.com
+                <br>
+                <input type="radio" name="g">B.sc
+                <br>
+                <input type="radio" name="g">BA
+                <br>
+                <input type="radio" name="g">MCA
+                <br>
+                <input type="radio" name="g">M.sc
+                <br>
+                <input type="radio" name="g">MA</td>
+            </tr>            
+        </table>
+                   <input type="submit" placeholder="Submit">
+                   <input type="reset" placeholder="Reset">
+        </center>
+    </form>
+    
+</body>
+</html>

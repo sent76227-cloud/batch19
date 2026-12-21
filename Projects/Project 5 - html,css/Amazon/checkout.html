@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a class="logo" href="index.html"><img src="amazon_logo.png" alt="Amazon"></a>
+            <a class="location" href="shop.html"><small>Deliver to</small><strong>India</strong></a>
+            <form class="search" action="shop.html"><input type="search" name="q" placeholder="Search products"><button type="submit">Search</button></form>
+            <a class="nav-link" href="signin.html"><small>Hello, sign in</small><strong>Account</strong></a>
+            <a class="nav-link" href="orders.html"><small>Returns</small><strong>&amp; Orders</strong></a>
+            <a class="nav-link cart-link" href="cart.html">Cart</a>
+        </div>
+        <nav class="categories">
+            <a href="index.html">Home</a><a href="shop.html">Today's Deals</a><a href="shop.html">Electronics</a>
+            <a href="shop.html">Home</a><a href="shop.html">Fashion</a><a href="shop.html">Customer Service</a>
+        </nav>
+    </header>
+    <main class="page-content checkout-layout">
+        <section>
+            <h1>Checkout</h1>
+            <div class="white-panel">
+                <h2>1. Delivery address</h2>
+                <div class="checkout-form">
+                    <label>Full name<input type="text" name="name" required></label>
+                    <label>Phone number<input type="tel" name="phone" required></label>
+                    <label class="wide">Address<input type="text" name="address" required></label>
+                    <label>City<input type="text" name="city" required></label>
+                    <label>PIN code<input type="text" name="pin" required></label>
+                </div>
+            </div>
+            <div class="white-panel">
+                <h2>2. Payment method</h2>
+                <p>This is a demo page. No payment will be collected.</p>
+            </div>
+            <div class="white-panel">
+                <h2>3. Review items</h2>
+                <p>Wireless headphones · Quantity: 1</p>
+            </div>
+        </section>
+        <aside class="white-panel order-summary">
+            <h2>Order summary</h2>
+            <p>Items: ₹2,499</p>
+            <p>Delivery: FREE</p>
+            <p class="cart-subtotal">Order total: ₹2,499</p>
+            <a class="button yellow" href="orders.html">Place demo order</a>
+            <p class="muted">This practice page does not process a real order.</p>
+        </aside>
+    </main>
+    <footer>
+        <a class="back-top" href="#">Back to top</a>
+        <div class="footer-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="orders.html">Your orders</a><a href="cart.html">Your cart</a></div>
+        <p class="copyright">Practice storefront made with HTML and CSS.</p>
+    </footer>
+</body>
+</html>

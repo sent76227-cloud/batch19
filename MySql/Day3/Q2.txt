@@ -1,0 +1,406 @@
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+Assignment 2 — Product Management System
+Table: products
+
+Create a products table with:
+
+Product ID
+Product Name
+Category
+Brand
+City
+Price
+Stock
+Rating
+Manufacturing Date
+Data Requirements
+
+Insert at least 8 products.
+
+Your data should include:
+
+Categories: Electronics, Furniture, Clothing, Grocery
+At least 5 different brands
+Cities: Indore, Bhopal, Pune, Mumbai, Delhi
+Price: ₹500 to ₹1,00,000
+Stock: 0 to 100
+Rating: 1 to 5
+Manufacturing dates from 2021 to 2026
+Some products with the same category
+Some products with the same brand
+Some similar prices
+Some products with zero stock
+
+SQL Queries
+1. Find products whose price is greater than ₹30,000 AND rating is at least 4, but exclude products from Mumbai.
+
+2. Find products whose stock is less than 20 OR price is greater than ₹75,000, and whose category is not Grocery.
+
+3. Find products whose price is between ₹15,000 and ₹60,000 AND rating is between 3 and 5, and which were manufactured after 2022.
+
+4. Find products from Indore, Pune, or Delhi whose price is greater than ₹20,000 AND stock is not 0.
+
+5. Find products belonging to Electronics or Furniture using IN.
+
+6. Find products belonging to Electronics, Clothing, or Grocery using IN.
+
+7. Find products that are not from Indore or Bhopal using NOT IN.
+
+8. Find products whose brand is not Samsung, LG, or Sony.
+
+9. Find products whose price is between ₹10,000 and ₹50,000.
+
+10. Find products whose stock is between 20 and 60.
+
+11. Find products whose rating is between 3 and 5, and whose price is greater than ₹20,000.
+
+12. Find products manufactured between 2023 and 2025, whose category is Electronics or Furniture.
+
+13. Find products whose name starts with S.
+
+14. Find products whose name contains phone anywhere.
+
+15. Find products whose brand ends with a.
+
+16. Find products from Indore or Pune, whose price is between ₹20,000 and ₹70,000, and whose rating is at least 4.
+
+17. Find products belonging to Electronics or Furniture, whose stock is greater than 10, whose price is less than ₹60,000, and whose manufacturing date is after 2022.
+
+18. Find products whose name contains the letter a, whose price is NOT between ₹10,000 and ₹50,000, and whose stock is greater than 5.
+
+19. Find products manufactured between 2022 and 2025, belonging to Electronics, Clothing, or Furniture, having a rating greater than 3, and whose city is not Mumbai.
+
+20. Find products whose name starts with S or M, whose city is not Indore or Mumbai, whose price is between ₹15,000 and ₹80,000, whose rating is at least 4, and whose manufacturing date is after 2023.
+------------------------------------------------------------------------------------
+
+Enter password: *************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| batch19             |
+| company_db          |
+| employee_management |
+| information_schema  |
+| mysql               |
+| office              |
+| performance_schema  |
+| school_db           |
+| shop_db             |
++---------------------+
+9 rows in set (0.04 sec)
+
+mysql> use company_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| emp01                |
+| employee             |
++----------------------+
+2 rows in set (0.02 sec)
+
+mysql> create table products(product_id int primary key auto_increment, product_name varchar(50),category varchar(50),brand varchar(50),city varchar(50),price int, stock int,rating int,manufacturing_date date,data_requirements varchar(50));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc products;
++--------------------+-------------+------+-----+---------+----------------+
+| Field              | Type        | Null | Key | Default | Extra          |
++--------------------+-------------+------+-----+---------+----------------+
+| product_id         | int         | NO   | PRI | NULL    | auto_increment |
+| product_name       | varchar(50) | YES  |     | NULL    |                |
+| category           | varchar(50) | YES  |     | NULL    |                |
+| brand              | varchar(50) | YES  |     | NULL    |                |
+| city               | varchar(50) | YES  |     | NULL    |                |
+| price              | int         | YES  |     | NULL    |                |
+| stock              | int         | YES  |     | NULL    |                |
+| rating             | int         | YES  |     | NULL    |                |
+| manufacturing_date | date        | YES  |     | NULL    |                |
+| data_requirements  | varchar(50) | YES  |     | NULL    |                |
++--------------------+-------------+------+-----+---------+----------------+
+10 rows in set (0.08 sec)
+
+mysql> ^C
+mysql> INSERT INTO products (product_name, category, brand, city, price, stock, rating, manufacturing_date, data_requirements) VALUES ('Laptop', 'Electronics', 'HP', 'Indore', 55000, 20, 5, '2024-05-15', 'Warranty'), ('Smartphone', 'Electronics', 'Samsung', 'Bhopal', 25000, 35, 4, '2025-02-10', 'Warranty'), ('Office Chair', 'Furniture', 'Godrej', 'Pune', 5500, 15, 4, '2023-08-20', 'Assembly'), ('T-Shirt', 'Clothing', 'Nike', 'Mumbai', 1200, 50, 5, '2024-03-12', 'Size'), ('Rice 5kg', 'Grocery', 'India Gate', 'Delhi', 650, 0, 4, '2026-01-05', 'Expiry Date'), ('Headphones', 'Electronics', 'HP', 'Indore', 2500, 40, 4, '2025-06-18', 'Warranty'), ('Dining Table', 'Furniture', 'Godrej', 'Bhopal', 25000, 8, 5, '2022-11-25', 'Assembly'), ('Jeans', 'Clothing', 'Levis', 'Pune', 1800, 0, 3, '2023-09-14', 'Size'), ('Refrigerator', 'Electronics', 'Samsung', 'Mumbai', 32000, 12, 5, '2025-07-22', 'Warranty'), ('Wheat Flour 5kg', 'Grocery', 'Aashirvaad', 'Delhi', 500, 65, 4, '2026-02-01', 'Expiry Date');
+Query OK, 10 rows affected (0.08 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from products;
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop          | Electronics | HP         | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone      | Electronics | Samsung    | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair    | Furniture   | Godrej     | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          4 | T-Shirt         | Clothing    | Nike       | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          5 | Rice 5kg        | Grocery     | India Gate | Delhi  |   650 |     0 |      4 | 2026-01-05         | Expiry Date       |
+|          6 | Headphones      | Electronics | HP         | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          7 | Dining Table    | Furniture   | Godrej     | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          8 | Jeans           | Clothing    | Levis      | Pune   |  1800 |     0 |      3 | 2023-09-14         | Size              |
+|          9 | Refrigerator    | Electronics | Samsung    | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
+|      select * from products where price > 30000 and rating >= 4 and city <> 'mumbai';
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-ssselect * from products where price > 75000 and stock < 20 and category <> 'grocery';
+Empty set (0.00 sec)
+
+mysql> select * from products where price > 75000 or stock < 20 and category <> 'grocery';
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          3 | Office Chair | Furniture   | Godrej  | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          8 | Jeans        | Clothing    | Levis   | Pune   |  1800 |     0 |      3 | 2023-09-14         | Size              |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |      s
+    -> ^C----+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------
+mysql>
+mysql> in set (0.00 sec)
+
+mysql> select * from products where ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from products where ( price between 15000 and 60000 ) and (rating  between 3 and 5) ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+4 rows in set (0.06 sec)
+
+mysql> select * from products where (city = "pune" or city = "indore" or city = "delhi) and price > 20000 and stock <> 0 ;
+    "> select * from products where (city = "pune" or city = "indore" or city = "delhi) and price > 20000 and stock <> 0 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'pune" or city = "indore" or city = "delhi) and price > 20000 and stock <> 0' at line 2
+mysql> select * from products where (city = "pune" or city = "indore" or city = "delhi) and price > 20000 and stock <> 0 ;
+    "> ^C
+mysql> select * from products where (city = "pune" or city = "indore" or city = "delhi) and price > 20000 and stock <> 0 ;
+    ">
+    ">
+    "> select * from products where city = "pune" or city = "indore" or city = "delhi and price > 20000 and stock <> 0 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'pune" or city = "indore" or city = "delhi and price > 20000 and stock <> 0' at line 4
+mysql> select * from products where (city = "pune" or city = "indore" or city = "delhi") and price > 20000 and stock <> 0 ;
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP    | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from products where category in ("electronics","furniture");
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair | Furniture   | Godrej  | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from products where category in ("electronics","clothing","grocery");
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop          | Electronics | HP         | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone      | Electronics | Samsung    | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          4 | T-Shirt         | Clothing    | Nike       | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          5 | Rice 5kg        | Grocery     | India Gate | Delhi  |   650 |     0 |      4 | 2026-01-05         | Expiry Date       |
+|          6 | Headphones      | Electronics | HP         | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          8 | Jeans           | Clothing    | Levis      | Pune   |  1800 |     0 |      3 | 2023-09-14         | Size              |
+|          9 | Refrigerator    | Electronics | Samsung    | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
+|         10 | Wheat Flour 5kg | Grocery     | Aashirvaad | Delhi  |   500 |    65 |      4 | 2026-02-01         | Expiry Date       |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from products where  not city in ("indore","bhopal");
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          3 | Office Chair    | Furniture   | Godrej     | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          4 | T-Shirt         | Clothing    | Nike       | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          5 | Rice 5kg        | Grocery     | India Gate | Delhi  |   650 |     0 |      4 | 2026-01-05         | Expiry Date       |
+|          8 | Jeans           | Clothing    | Levis      | Pune   |  1800 |     0 |      3 | 2023-09-14         | Size              |
+|          9 | Refrigerator    | Electronics | Samsung    | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
+|         10 | Wheat Flour 5kg | Grocery     | Aashirvaad | Delhi  |   500 |    65 |      4 | 2026-02-01         | Expiry Date       |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from products where  not brand in ("sumsung","lg","sony");
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop          | Electronics | HP         | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone      | Electronics | Samsung    | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair    | Furniture   | Godrej     | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          4 | T-Shirt         | Clothing    | Nike       | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          5 | Rice 5kg        | Grocery     | India Gate | Delhi  |   650 |     0 |      4 | 2026-01-05         | Expiry Date       |
+|          6 | Headphones      | Electronics | HP         | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          7 | Dining Table    | Furniture   | Godrej     | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          8 | Jeans           | Clothing    | Levis      | Pune   |  1800 |     0 |      3 | 2023-09-14         | Size              |
+|          9 | Refrigerator    | Electronics | Samsung    | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
+|         10 | Wheat Flour 5kg | Grocery     | Aashirvaad | Delhi  |   500 |    65 |      4 | 2026-02-01         | Expiry Date       |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from products where  price between 10000 and 50000;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from products where  stock between 20 and 50000;
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop          | Electronics | HP         | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone      | Electronics | Samsung    | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          4 | T-Shirt         | Clothing    | Nike       | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          6 | Headphones      | Electronics | HP         | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|         10 | Wheat Flour 5kg | Grocery     | Aashirvaad | Delhi  |   500 |    65 |      4 | 2026-02-01         | Expiry Date       |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from products where  stock between 20 and 60;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          4 | T-Shirt      | Clothing    | Nike    | Mumbai |  1200 |    50 |      5 | 2024-03-12         | Size              |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from products where ( price > 20000)  and (rating  between 3 and 5) ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from products where ( manufactruing_date between '2023-01-01' and '2025-12-31') and category in ('electronics','furniture') ;
+ERROR 1054 (42S22): Unknown column 'manufactruing_date' in 'where clause'
+mysql> select * from products where ( manufacturing_date between '2023-01-01' and '2025-12-31') and category in ('electronics','furniture') ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair | Furniture   | Godrej  | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from products where product_name like 's%' ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from products where product_name like '%phone%' ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from products where product_name like '%a' ;
+Empty set (0.00 sec)
+
+mysql> select * from products where product_name like '%e' ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from products where city in ('indore','pune') and (price between 20000 and 70000) and rating >= 4;
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP    | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
++------------+--------------+-------------+-------+--------+-------+-------+--------+--------------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from products where category in ('electronics','furniture') and stock > 10 and price < 60000 and manufacturing_date > '2021-12-31';
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair | Furniture   | Godrej  | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          9 | Refrigerator | Electronics | Samsung | Mumbai | 32000 |    12 |      5 | 2025-07-22         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+5 rows in set (0.01 sec)
+
+mysql> select * from products where product_name like '%a%' and price <> between 10000 and 50000 and stock > 5 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'between 10000 and 50000 and stock > 5' at line 1
+mysql> select * from products where product_name like '%a%' and (not price between 10000 and 50000) and stock > 5 ;
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name    | category    | brand      | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop          | Electronics | HP         | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          3 | Office Chair    | Furniture   | Godrej     | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          6 | Headphones      | Electronics | HP         | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|         10 | Wheat Flour 5kg | Grocery     | Aashirvaad | Delhi  |   500 |    65 |      4 | 2026-02-01         | Expiry Date       |
++------------+-----------------+-------------+------------+--------+-------+-------+--------+--------------------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from products where category in ('electronics','furniture','clothing') and rating > 3 and city <> 'mumbai' and manufacturing_date between '2022-01-01' and '2025-12-31';
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          1 | Laptop       | Electronics | HP      | Indore | 55000 |    20 |      5 | 2024-05-15         | Warranty          |
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
+|          3 | Office Chair | Furniture   | Godrej  | Pune   |  5500 |    15 |      4 | 2023-08-20         | Assembly          |
+|          6 | Headphones   | Electronics | HP      | Indore |  2500 |    40 |      4 | 2025-06-18         | Warranty          |
+|          7 | Dining Table | Furniture   | Godrej  | Bhopal | 25000 |     8 |      5 | 2022-11-25         | Assembly          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from products where (product_name like 's%' or product_name like 'm%' ) and  ( not city in ('indore','mumbai') and (price between 15000 and 80000) and rating >=4 and manufacturing_date >'2023-12-31'    ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for thseleselect * from producselectselect * from products where (product_name like 's%' or product_name like 'm%' ) and  ( not city in ('indore','mumbai')) and (price between 15000 and 80000) and rating >=4 and manufacturing_date >'2023-12-31' ;
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+| product_id | product_name | category    | brand   | city   | price | stock | rating | manufacturing_date | data_requirements |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+|          2 | Smartphone   | Electronics | Samsung | Bhopal | 25000 |    35 |      4 | 2025-02-10         | Warranty          |
++------------+--------------+-------------+---------+--------+-------+-------+--------+--------------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql>
